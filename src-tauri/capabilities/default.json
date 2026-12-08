@@ -16,6 +16,9 @@
       "identifier": "opener:allow-open-url",
       "allow": [
         {
+          "url": "https://ollama.com/download"
+        },
+        {
           "url": "https://*"
         },
         {
