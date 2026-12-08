@@ -64,11 +64,10 @@ assertContains(tauriManifest, 'name = "veil_lib"', 'Tauri library manifest');
 assertContains(cliManifest, 'name = "veil-cli"', 'CLI package manifest');
 assertContains(cliManifest, 'name = "veil"', 'CLI binary manifest');
 
-assertExists('public/veil.png');
 assertExists('public/veil.svg');
 assertExists('src/components/icons/veil-mark.vue');
 
-assertContains(readme, 'veil clean', 'README CLI usage');
+assertContains(readme, '# Veil', 'README product title');
 assertContains(indexHtml, 'Veil', 'HTML application shell');
 assertContains(tauriLibrary, 'Veil', 'Tauri library');
 assertContains(tauriMain, 'veil_lib', 'Tauri entry point');

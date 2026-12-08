@@ -32,15 +32,15 @@ describe('AppSettingsUtils', () => {
     expect(settings.theme).toBe(savedSettings.theme);
   });
 
-  it('keeps classic colors when upgrading the previous six-field document', () => {
+  it('keeps blue palette when upgrading the previous six-field document', () => {
     const { colorTheme, ...released } = {
       ...AppSettingsUtils.defaults(LANGUAGE_IDS.zhTW),
       theme: THEME_IDS.dark,
       hideCleanupReadFailureAlerts: true,
     };
 
-    expect(colorTheme).toBe(COLOR_THEME_IDS.veil);
-    expect(AppSettingsUtils.parse(released)).toEqual({ ...released, colorTheme: COLOR_THEME_IDS.veil });
+    expect(colorTheme).toBe(COLOR_THEME_IDS.blue);
+    expect(AppSettingsUtils.parse(released)).toEqual({ ...released, colorTheme: COLOR_THEME_IDS.blue });
     expect(released).not.toHaveProperty('colorTheme');
   });
 
@@ -61,7 +61,7 @@ describe('AppSettingsUtils', () => {
         hideCleanupReadFailureAlerts: true,
         colorTheme,
       };
-      expect(AppSettingsUtils.parse(saved)).toEqual({ ...saved, colorTheme: COLOR_THEME_IDS.veil });
+      expect(AppSettingsUtils.parse(saved)).toEqual({ ...saved, colorTheme: COLOR_THEME_IDS.blue });
     }
   );
 
@@ -124,7 +124,7 @@ describe('AppSettingsUtils', () => {
         ...legacy,
         hideCleanupReadFailureAlerts: false,
         sidebarExpanded: null,
-        colorTheme: COLOR_THEME_IDS.veil,
+        colorTheme: COLOR_THEME_IDS.blue,
         largeFileMinimumBytes: largeBytes,
         duplicateFileMinimumBytes: duplicateBytes,
       });

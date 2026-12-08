@@ -36,13 +36,11 @@ it('saves a palette choice independently and rejects unknown selections', async 
       },
     },
   });
-  const palette = wrapper
-    .findAllComponents(Select)
-    .find(select => select.props('modelValue') === COLOR_THEME_IDS.veil);
+  const palette = wrapper.findAllComponents(Select).find(select => select.props('modelValue') === COLOR_THEME_IDS.blue);
   expect(palette).toBeDefined();
-  palette!.vm.$emit('update:modelValue', COLOR_THEME_IDS.warmGray);
+  palette!.vm.$emit('update:modelValue', COLOR_THEME_IDS.red);
   await flushPromises();
-  expect(wrapper.emitted('save')).toEqual([[{ ...settings, colorTheme: COLOR_THEME_IDS.warmGray }]]);
+  expect(wrapper.emitted('save')).toEqual([[{ ...settings, colorTheme: COLOR_THEME_IDS.red }]]);
   palette!.vm.$emit('update:modelValue', 'unsupported');
   await flushPromises();
   expect(wrapper.emitted('save')).toHaveLength(1);

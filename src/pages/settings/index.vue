@@ -93,9 +93,11 @@ const themeLabel = computed(() => {
   if (form.theme === THEME_IDS.dark) return t('settings.themeDark');
   return t('settings.themeSystem');
 });
-const colorThemeLabel = computed(() =>
-  t(form.colorTheme === COLOR_THEME_IDS.warmGray ? 'settings.colorThemeWarmGray' : 'settings.colorThemeVeil')
-);
+const colorThemeLabel = computed(() => {
+  if (form.colorTheme === COLOR_THEME_IDS.blue) return t('settings.colorThemeBlue');
+  if (form.colorTheme === COLOR_THEME_IDS.red) return t('settings.colorThemeRed');
+  return t('settings.colorThemePurple');
+});
 const hasPermissionObservation = computed(
   () => permissionObservation.value.applicationDataStatus !== MACOS_ACCESS_STATUS_IDS.notChecked
 );
@@ -241,8 +243,9 @@ function updateTheme(value: unknown) {
             <SelectValue>{{ colorThemeLabel }}</SelectValue>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem :value="COLOR_THEME_IDS.veil">{{ t('settings.colorThemeVeil') }}</SelectItem>
-            <SelectItem :value="COLOR_THEME_IDS.warmGray">{{ t('settings.colorThemeWarmGray') }}</SelectItem>
+            <SelectItem :value="COLOR_THEME_IDS.blue">{{ t('settings.colorThemeBlue') }}</SelectItem>
+            <SelectItem :value="COLOR_THEME_IDS.red">{{ t('settings.colorThemeRed') }}</SelectItem>
+            <SelectItem :value="COLOR_THEME_IDS.purple">{{ t('settings.colorThemePurple') }}</SelectItem>
           </SelectContent>
         </Select>
       </VeilSettingsRow>

@@ -1,8 +1,9 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './themes/base-tokens.css';
-@import './themes/veil.css';
-@import './themes/warm-gray.css';
+@import './themes/blue.css';
+@import './themes/red.css';
+@import './themes/purple.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 

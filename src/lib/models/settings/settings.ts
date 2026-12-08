@@ -112,8 +112,9 @@ export function isThemeId(value: unknown): value is ThemeId {
 }
 
 export const COLOR_THEME_IDS = {
-  veil: 'veil',
-  warmGray: 'warm-gray',
+  blue: 'blue',
+  red: 'red',
+  purple: 'purple',
 } as const;
 
 export type ColorThemeId = (typeof COLOR_THEME_IDS)[keyof typeof COLOR_THEME_IDS];

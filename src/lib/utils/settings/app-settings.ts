@@ -22,7 +22,7 @@ export function defaults(
     sidebarExpanded: null,
     language,
     theme: THEME_IDS.system,
-    colorTheme: COLOR_THEME_IDS.veil,
+    colorTheme: COLOR_THEME_IDS.blue,
     largeFileMinimumBytes: ByteSizePresetUtils.bytes(DEFAULT_LARGE_FILE_MINIMUM_PRESET, unitBase),
     duplicateFileMinimumBytes: ByteSizePresetUtils.bytes(DEFAULT_DUPLICATE_FILE_MINIMUM_PRESET, unitBase),
     duplicateKeeperRule: DEFAULT_DUPLICATE_KEEPER_RULE,
@@ -43,11 +43,11 @@ export function parse(value: unknown, unitBase: ByteUnitBase = BYTE_UNIT_BASES.b
   }
   const settings = value;
   // Released documents omit newer choices. Preserve all saved preferences and
-  // retain classic colors until the user explicitly selects another palette.
+  // use Veil's default blue palette until a palette is selected.
   const hideCleanupReadFailureAlerts =
     'hideCleanupReadFailureAlerts' in settings ? settings.hideCleanupReadFailureAlerts : false;
   // An unavailable palette must not discard valid language or scan preferences.
-  const colorTheme = isColorThemeId(settings.colorTheme) ? settings.colorTheme : COLOR_THEME_IDS.veil;
+  const colorTheme = isColorThemeId(settings.colorTheme) ? settings.colorTheme : COLOR_THEME_IDS.blue;
   // Missing or invalid shell preferences retain responsive layout without
   // discarding unrelated settings from older releases.
   const sidebarExpanded = typeof settings.sidebarExpanded === 'boolean' ? settings.sidebarExpanded : null;

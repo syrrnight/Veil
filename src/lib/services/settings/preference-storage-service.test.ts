@@ -103,7 +103,7 @@ describe('PreferenceStorageService', () => {
     const saved = {
       ...AppSettingsUtils.defaults(LANGUAGE_IDS.jaJP),
       theme: THEME_IDS.dark,
-      colorTheme: COLOR_THEME_IDS.warmGray,
+      colorTheme: COLOR_THEME_IDS.red,
     };
     values.set('settings', saved);
 
