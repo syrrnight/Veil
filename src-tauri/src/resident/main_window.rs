@@ -112,7 +112,7 @@ pub fn open(
         {
             // The bundle icon sets the EXE and installer artwork. Set the native
             // window icon too so Windows uses the Veil artwork for its taskbar button.
-            let icon = tauri::image::Image::from_bytes(include_bytes!("../../icons/128x128.png"))?;
+            let icon = tauri::image::Image::from_app_icon_resource(128)?;
             window.set_icon(icon)?;
             crate::webview_recovery::install(&window);
         }
