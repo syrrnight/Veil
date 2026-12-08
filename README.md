@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/veil.svg" alt="Veil app icon" width="128" height="128" />
+</p>
+
 # Veil
 
 Veil is a cross-platform desktop app for disk analysis, cleanup, privacy, and system monitoring.
