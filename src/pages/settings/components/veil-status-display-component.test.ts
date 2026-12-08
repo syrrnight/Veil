@@ -1318,7 +1318,9 @@ describe('status display interactions', () => {
     wrappers.push(wrapper);
     await flushPromises();
     await openConfiguration(wrapper);
-    expect(wrapper.get('[data-metric="network"]').getComponent({ name: 'VeilTooltip' }).props('text')).toBe('Automatic');
+    expect(wrapper.get('[data-metric="network"]').getComponent({ name: 'VeilTooltip' }).props('text')).toBe(
+      'Automatic'
+    );
     expect(wrapper.get('[data-metric="disk"]').getComponent({ name: 'VeilTooltip' }).props('text')).toBe(
       'System disk (automatic)\nsystemStatus.savedDisconnected'
     );

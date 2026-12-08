@@ -462,47 +462,44 @@ describe('global AI preference', () => {
     expect(mocks.run).not.toHaveBeenCalled();
   });
 
-  it.each(['success', 'failure'])(
-    'discards late stream %s across disable and re-enable',
-    async outcome => {
-      const store = useAiStore();
-      const free = { ...settings, mode: 'free', freeConsent: true, freeAvailable: true };
-      mocks.settings.mockResolvedValue(free);
-      const streams: Array<{ delta: (value: AiDelta) => void; finish: () => void }> = [];
-      mocks.run.mockImplementation(
-        (_item, _language, delta) =>
-          new Promise<void>((resolve, reject) => {
-            streams.push({ delta, finish: () => (outcome === 'success' ? resolve() : reject('connectionFailed')) });
-            delta({ kind: 'text', text: 'Old answer' });
-          })
-      );
-      const first = store.show(context, 'en-US');
-      const second = store.show({ ...context, subject: { module: 'startup', entries: [], omittedCount: 0 } }, 'en-US');
-      await flushPromises();
-      store.minimize('cleanup');
-      await store.setEnabled(false);
-      expect(mocks.cancel).toHaveBeenCalledTimes(2);
-      expect(store.open).toBe(false);
-      expect(
-        Object.values(store.workspaces).every(workspace => workspace.context === null && !workspace.minimized)
-      ).toBe(true);
-      await store.show(context, 'en-US');
-      await store.generate('cleanup');
-      await store.configurationChanged(null, 'cleanup');
-      expect(mocks.run).toHaveBeenCalledTimes(2);
-      expect(mocks.save).not.toHaveBeenCalled();
-      await store.setEnabled(true);
-      for (const stream of streams) {
-        stream.delta({ kind: 'text', text: 'Late answer' });
-        stream.finish();
-      }
-      await Promise.all([first, second]);
-      expect(store.open).toBe(false);
-      expect(store.cache).toEqual({});
-      expect(store.workspaces.cleanup.text).toBe('');
-      expect(store.workspaces.cleanup.error).toBeNull();
+  it.each(['success', 'failure'])('discards late stream %s across disable and re-enable', async outcome => {
+    const store = useAiStore();
+    const free = { ...settings, mode: 'free', freeConsent: true, freeAvailable: true };
+    mocks.settings.mockResolvedValue(free);
+    const streams: Array<{ delta: (value: AiDelta) => void; finish: () => void }> = [];
+    mocks.run.mockImplementation(
+      (_item, _language, delta) =>
+        new Promise<void>((resolve, reject) => {
+          streams.push({ delta, finish: () => (outcome === 'success' ? resolve() : reject('connectionFailed')) });
+          delta({ kind: 'text', text: 'Old answer' });
+        })
+    );
+    const first = store.show(context, 'en-US');
+    const second = store.show({ ...context, subject: { module: 'startup', entries: [], omittedCount: 0 } }, 'en-US');
+    await flushPromises();
+    store.minimize('cleanup');
+    await store.setEnabled(false);
+    expect(mocks.cancel).toHaveBeenCalledTimes(2);
+    expect(store.open).toBe(false);
+    expect(Object.values(store.workspaces).every(workspace => workspace.context === null && !workspace.minimized)).toBe(
+      true
+    );
+    await store.show(context, 'en-US');
+    await store.generate('cleanup');
+    await store.configurationChanged(null, 'cleanup');
+    expect(mocks.run).toHaveBeenCalledTimes(2);
+    expect(mocks.save).not.toHaveBeenCalled();
+    await store.setEnabled(true);
+    for (const stream of streams) {
+      stream.delta({ kind: 'text', text: 'Late answer' });
+      stream.finish();
     }
-  );
+    await Promise.all([first, second]);
+    expect(store.open).toBe(false);
+    expect(store.cache).toEqual({});
+    expect(store.workspaces.cleanup.text).toBe('');
+    expect(store.workspaces.cleanup.error).toBeNull();
+  });
 
   it.each(['selection', 'configuration'])('invalidates a pending %s settings read after disabling', async action => {
     const store = useAiStore();

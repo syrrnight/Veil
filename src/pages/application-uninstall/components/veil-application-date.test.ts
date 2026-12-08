@@ -22,7 +22,9 @@ function render(date: ApplicationDate | null, readStatus: 'complete' | 'partial'
     props: { value: date, kind: 'lastUsed', readStatus },
     global: {
       plugins: [createI18n({ legacy: false, locale: 'zh-CN', messages: { 'zh-CN': zh } })],
-      stubs: realTooltip ? {} : { VeilTooltip: { props: ['text'], template: '<span :data-hint="text"><slot /></span>' } },
+      stubs: realTooltip
+        ? {}
+        : { VeilTooltip: { props: ['text'], template: '<span :data-hint="text"><slot /></span>' } },
     },
   });
 }

@@ -346,11 +346,23 @@ onBeforeUnmount(() => {
               <div v-if="!localAiStatus?.runtimeAvailable" class="grid gap-2">
                 <p>{{ t('ai.localRuntimeRequired') }}</p>
                 <div class="flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" class="w-fit" :disabled="installingModel" @click="openOllamaDownload">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    class="w-fit"
+                    :disabled="installingModel"
+                    @click="openOllamaDownload"
+                  >
                     {{ t('ai.installOllama') }}
                     <VeilIcon :name="ICON_NAMES.external" :size="14" />
                   </Button>
-                  <Button variant="ghost" size="sm" class="w-fit" :disabled="installingModel" @click="refreshLocalAiStatus">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    class="w-fit"
+                    :disabled="installingModel"
+                    @click="refreshLocalAiStatus"
+                  >
                     {{ t('ai.checkAgain') }}
                   </Button>
                 </div>
@@ -360,9 +372,15 @@ onBeforeUnmount(() => {
               </div>
               <div v-else class="grid gap-2">
                 <p>{{ t('ai.localModelRequired') }}</p>
-                <Button variant="outline" size="sm" class="w-fit" :disabled="installingModel" @click="installLocalModel">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  class="w-fit"
+                  :disabled="installingModel"
+                  @click="installLocalModel"
+                >
                   <VeilSpinner v-if="installingModel" />
-                  {{ installingModel ? installProgress?.status ?? t('ai.installingModel') : t('ai.installModel') }}
+                  {{ installingModel ? (installProgress?.status ?? t('ai.installingModel')) : t('ai.installModel') }}
                 </Button>
                 <progress
                   v-if="installingModel && installProgress?.total"

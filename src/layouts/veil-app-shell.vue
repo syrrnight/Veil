@@ -64,7 +64,9 @@ import VeilStorageScanExclusionsEditor from './components/veil-storage-scan-excl
 import VeilWindowTitlebar from './components/veil-window-titlebar.vue';
 import { duplicateFileDeleteNotification } from './components/duplicate-file-delete-notification';
 
-const VeilFileDeleteResultDialog = defineAsyncComponent(() => import('./components/veil-file-delete-result-dialog.vue'));
+const VeilFileDeleteResultDialog = defineAsyncComponent(
+  () => import('./components/veil-file-delete-result-dialog.vue')
+);
 
 // Cleanup is the startup page. Secondary pages remain separate chunks, while
 // idle preloading and guarded navigation prevent their first render from
@@ -878,7 +880,11 @@ async function cancelDeepCleanup() {
     </div>
 
     <VeilGlobalErrorFeedback />
-    <VeilFileDeleteResultDialog v-if="fileDeleteResult" v-model:open="fileDeleteResultOpen" :result="fileDeleteResult" />
+    <VeilFileDeleteResultDialog
+      v-if="fileDeleteResult"
+      v-model:open="fileDeleteResultOpen"
+      :result="fileDeleteResult"
+    />
     <VeilStorageScanExclusionsEditor ref="scanExclusionsEditor" @error="store.reportError" />
     <VeilCleanupOperationOverlay
       :rules="localizedCleanupScan?.rules ?? []"

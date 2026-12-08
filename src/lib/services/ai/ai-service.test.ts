@@ -11,7 +11,6 @@ vi.mock('@tauri-apps/api/core', () => ({
   },
 }));
 
-
 beforeEach(() => {
   vi.restoreAllMocks();
   ipc.invoke.mockReset();

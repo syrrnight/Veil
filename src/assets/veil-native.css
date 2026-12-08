@@ -1,6 +1,6 @@
 /* Small macOS-only refinements for Veil's native overlay window. */
 .app-shell.macos-overlay {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
   letter-spacing: -0.012em;
   background: #f5f5f7;
   color: #1d1d1f;
@@ -20,7 +20,9 @@
 .app-shell.macos-overlay .nav-item {
   min-height: 34px;
   border-radius: 8px;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 }
 
 .app-shell.macos-overlay .nav-item.active {
@@ -43,25 +45,25 @@
   font-family: inherit;
 }
 
-:root[data-theme="dark"] .app-shell.macos-overlay {
+:root[data-theme='dark'] .app-shell.macos-overlay {
   background: #1c1c1e;
   color: #f5f5f7;
 }
 
-:root[data-theme="dark"] .app-shell.macos-overlay .sidebar,
-:root[data-theme="dark"] .app-shell.macos-overlay .window-titlebar--macos {
+:root[data-theme='dark'] .app-shell.macos-overlay .sidebar,
+:root[data-theme='dark'] .app-shell.macos-overlay .window-titlebar--macos {
   background: rgb(35 35 38 / 88%);
 }
 
-:root[data-theme="dark"] .app-shell.macos-overlay .sidebar {
+:root[data-theme='dark'] .app-shell.macos-overlay .sidebar {
   border-right-color: rgb(235 235 245 / 12%);
 }
 
-:root[data-theme="dark"] .app-shell.macos-overlay .nav-item:not(.active):hover {
+:root[data-theme='dark'] .app-shell.macos-overlay .nav-item:not(.active):hover {
   background: rgb(235 235 245 / 9%);
 }
 
-:root[data-theme="dark"] .app-shell.macos-overlay .content-shell {
+:root[data-theme='dark'] .app-shell.macos-overlay .content-shell {
   background: #1c1c1e;
 }
 

@@ -136,15 +136,12 @@ const displayLabelKeys = {
   fanSpeed: !props.isLinux && !props.isMacOs ? 'systemStatus.gpuFanSpeed' : 'systemStatus.fanSpeed',
 };
 const visibleRows = computed(() =>
-  rows.value
-    .filter(row => {
-      if (!isCpuFrequencyDisplay(row.id)) return true;
-      if (!supportsDisplayMetric(row.id, platform.value)) return row.enabled;
-      if (windows.value) return true;
-      return (
-        row.enabled || catalogueReading.value?.cpuIdentity?.frequencyClasses.includes(CPU_FREQUENCY_CLASSES[row.id])
-      );
-    })
+  rows.value.filter(row => {
+    if (!isCpuFrequencyDisplay(row.id)) return true;
+    if (!supportsDisplayMetric(row.id, platform.value)) return row.enabled;
+    if (windows.value) return true;
+    return row.enabled || catalogueReading.value?.cpuIdentity?.frequencyClasses.includes(CPU_FREQUENCY_CLASSES[row.id]);
+  })
 );
 // Older preferences may have every item cleared. Mirror the native Logo
 // fallback without writing on load, and retain it when the next metric is added.
@@ -385,8 +382,7 @@ defineExpose({
                           :id="`status-${row.id}`"
                           :model-value="row.enabled"
                           :disabled="
-                            selectionLocked(row.enabled) ||
-                            (row.id === 'cpuTemperature' && !isMacOs && !isLinux)
+                            selectionLocked(row.enabled) || (row.id === 'cpuTemperature' && !isMacOs && !isLinux)
                           "
                           @update:model-value="enable(row.id, $event === true)"
                         />
@@ -439,12 +435,9 @@ defineExpose({
                           t(statusKey(row)!)
                         }}</span>
                       </VeilTooltip>
-                      <span
-                        v-else-if="statusKey(row)"
-                        role="status"
-                        class="text-content-meta text-muted-foreground"
-                        >{{ t(statusKey(row)!) }}</span
-                      >
+                      <span v-else-if="statusKey(row)" role="status" class="text-content-meta text-muted-foreground">{{
+                        t(statusKey(row)!)
+                      }}</span>
                     </div>
 
                     <VeilFanDisplaySettings

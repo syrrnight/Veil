@@ -29,7 +29,12 @@ withDefaults(
       :class="{ 'resource-fact--truncate': fact.truncate }"
     >
       <dt>
-        <VeilTooltip v-if="fact.hint" :active="active" :text="fact.hint" :close-on-text-change="!fact.liveHint" multiline
+        <VeilTooltip
+          v-if="fact.hint"
+          :active="active"
+          :text="fact.hint"
+          :close-on-text-change="!fact.liveHint"
+          multiline
           ><span tabindex="0">{{ fact.label }}</span></VeilTooltip
         >
         <span v-else>{{ fact.label }}</span>

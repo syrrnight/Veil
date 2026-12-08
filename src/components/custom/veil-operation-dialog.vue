@@ -67,7 +67,10 @@ defineEmits<{ cancel: [] }>();
           :aria-valuemax="100"
           :aria-valuenow="progress === undefined ? undefined : Math.round(progress)"
         >
-          <span class="veil-operational-motion" :style="progress === undefined ? undefined : { width: `${progress}%` }" />
+          <span
+            class="veil-operational-motion"
+            :style="progress === undefined ? undefined : { width: `${progress}%` }"
+          />
         </div>
         <div v-if="stats.length" class="operation-dialog-stats" :style="{ '--stat-count': stats.length }">
           <span v-for="stat in stats" :key="stat.key">

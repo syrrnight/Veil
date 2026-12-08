@@ -31,7 +31,9 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <VeilActionBarContainer class="@container/selection-bar flex-wrap justify-start gap-x-3 gap-y-1.5 py-0.5 pr-2.5 pl-3.5">
+  <VeilActionBarContainer
+    class="@container/selection-bar flex-wrap justify-start gap-x-3 gap-y-1.5 py-0.5 pr-2.5 pl-3.5"
+  >
     <div class="flex min-w-0 flex-none flex-wrap items-baseline gap-x-2 gap-y-0.5">
       <span class="flex items-baseline gap-1.5">
         <small class="text-content-meta text-muted-foreground">{{ selectedLabel }}</small>

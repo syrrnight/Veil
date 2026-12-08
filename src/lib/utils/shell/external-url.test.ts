@@ -4,9 +4,7 @@ import { normalizeExternalUrl } from '@/lib/utils/shell/external-url';
 
 describe('normalizeExternalUrl', () => {
   it('accepts web and email links', () => {
-    expect(normalizeExternalUrl('https://github.com/syrrnight/Veil')).toBe(
-      'https://github.com/syrrnight/Veil'
-    );
+    expect(normalizeExternalUrl('https://github.com/syrrnight/Veil')).toBe('https://github.com/syrrnight/Veil');
     expect(normalizeExternalUrl('http://example.com/releases')).toBe('http://example.com/releases');
     expect(normalizeExternalUrl('mailto:support@example.com')).toBe('mailto:support@example.com');
   });

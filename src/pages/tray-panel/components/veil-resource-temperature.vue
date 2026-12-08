@@ -50,10 +50,10 @@ const hint = computed(() =>
     ? (props.reading.status === 'failed' ? `${statusText.value} · ` : '') +
       t(
         value.value.kind === 'sensorAverage'
-            ? 'gpuTemperature.sensorAverageHint'
-            : value.value.kind === 'device'
-              ? 'gpuTemperature.deviceHint'
-              : hintKeys[value.value.kind],
+          ? 'gpuTemperature.sensorAverageHint'
+          : value.value.kind === 'device'
+            ? 'gpuTemperature.deviceHint'
+            : hintKeys[value.value.kind],
         { count: value.value.sensorCount }
       )
     : props.reading.status === 'unsupported'

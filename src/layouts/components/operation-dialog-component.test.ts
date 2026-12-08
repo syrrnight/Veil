@@ -97,7 +97,9 @@ describe.each(['cleanup', 'privacy'] as const)('%s operation modal', kind => {
     await flushPromises();
     expect(document.querySelectorAll('[role="dialog"]')).toHaveLength(1);
     expect(document.activeElement).toBe(cancel);
-    const component = wrapper.findComponent(kind === 'cleanup' ? VeilCleanupOperationOverlay : VeilPrivacyOperationOverlay);
+    const component = wrapper.findComponent(
+      kind === 'cleanup' ? VeilCleanupOperationOverlay : VeilPrivacyOperationOverlay
+    );
     expect(component.emitted('cancel')).toBeUndefined();
 
     cancel.click();

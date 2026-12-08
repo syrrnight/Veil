@@ -54,7 +54,9 @@ function render(active = false, enabled = true) {
     props: { active },
     global: {
       plugins: [pinia, i18n],
-      stubs: { VeilTooltip: { props: ['text'], template: '<div :data-hint="text"><slot/><slot name="content"/></div>' } },
+      stubs: {
+        VeilTooltip: { props: ['text'], template: '<div :data-hint="text"><slot/><slot name="content"/></div>' },
+      },
     },
   });
   mounted.push(wrapper);

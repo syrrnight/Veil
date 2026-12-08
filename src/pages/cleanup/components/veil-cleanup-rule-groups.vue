@@ -553,7 +553,11 @@ watch(
                 <small v-else>{{ t('cleanup.applicationComponentCount', { count: source.fileCount }) }}</small>
               </span>
               <span class="source-actions">
-                <VeilIconAction variant="ghost" :label="t('common.showInFileManager')" @click="emit('open', source.path)">
+                <VeilIconAction
+                  variant="ghost"
+                  :label="t('common.showInFileManager')"
+                  @click="emit('open', source.path)"
+                >
                   <VeilIcon :name="ICON_NAMES.folder" :size="16" />
                 </VeilIconAction>
               </span>

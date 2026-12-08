@@ -226,7 +226,11 @@ const interfaceFacts = computed(() => {
 </script>
 
 <template>
-  <VeilResourceCard class="detail-summary network-summary" data-metric="network" :aria-label="t('systemStatus.network')">
+  <VeilResourceCard
+    class="detail-summary network-summary"
+    data-metric="network"
+    :aria-label="t('systemStatus.network')"
+  >
     <header class="network-heading">
       <Select
         v-model:open="deviceMenuOpen"

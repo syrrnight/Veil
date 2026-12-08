@@ -368,7 +368,10 @@ watch(() => props.modelValue, closeTooltips);
               </span>
             </SelectItem>
             <div class="scope-option-actions" @pointerenter="closeTooltips" @keydown.enter.stop @keydown.space.stop>
-              <VeilTooltip v-if="protectionEnabled && isSelected(folder.path)" :text="protectionActionHint(folder.path)">
+              <VeilTooltip
+                v-if="protectionEnabled && isSelected(folder.path)"
+                :text="protectionActionHint(folder.path)"
+              >
                 <button
                   class="scope-protection-toggle"
                   :class="{ protected: isProtected(folder.path) }"
@@ -447,7 +450,10 @@ watch(() => props.modelValue, closeTooltips);
               </span>
             </SelectItem>
             <div class="scope-option-actions" @pointerenter="closeTooltips" @keydown.enter.stop @keydown.space.stop>
-              <VeilTooltip v-if="protectionEnabled && isSelected(folder.path)" :text="protectionActionHint(folder.path)">
+              <VeilTooltip
+                v-if="protectionEnabled && isSelected(folder.path)"
+                :text="protectionActionHint(folder.path)"
+              >
                 <button
                   class="scope-protection-toggle"
                   :class="{ protected: isProtected(folder.path) }"

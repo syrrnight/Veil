@@ -25,7 +25,12 @@ function change(patch: Partial<PublicNetworkPreferences>) {
 
 <template>
   <Dialog v-model:open="open">
-    <VeilDialogContent size="compact" :show-close="false" :aria-describedby="undefined" class="network-settings max-w-80">
+    <VeilDialogContent
+      size="compact"
+      :show-close="false"
+      :aria-describedby="undefined"
+      class="network-settings max-w-80"
+    >
       <VeilDialogHeader>
         <DialogTitle class="text-sm">{{ t('networkDetails.settings') }}</DialogTitle>
       </VeilDialogHeader>

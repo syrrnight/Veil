@@ -411,7 +411,11 @@ function confirmDelete() {
 </script>
 
 <template>
-  <VeilPageShell class="duplicate-page @container/duplicates" content-mode="workspace" :title="t('duplicateFiles.title')">
+  <VeilPageShell
+    class="duplicate-page @container/duplicates"
+    content-mode="workspace"
+    :title="t('duplicateFiles.title')"
+  >
     <template #overlay><VeilAiWorkspace module="duplicateFiles" /></template>
     <template #actions>
       <div class="header-actions">

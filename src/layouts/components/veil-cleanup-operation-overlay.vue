@@ -304,7 +304,12 @@ onBeforeUnmount(() => {
           </span>
           <VeilTooltip :text="item.detail"
             ><small class="cleanup-execution-item-detail">
-              <VeilMiddleEllipsis v-if="item.detailIsPath" :text="item.detail" :tail-length="40" :show-tooltip="false" />
+              <VeilMiddleEllipsis
+                v-if="item.detailIsPath"
+                :text="item.detail"
+                :tail-length="40"
+                :show-tooltip="false"
+              />
               <template v-else>{{ item.detail }}</template>
             </small></VeilTooltip
           >

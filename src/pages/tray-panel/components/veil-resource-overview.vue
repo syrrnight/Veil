@@ -109,7 +109,11 @@ const rates = computed(() =>
 </script>
 
 <template>
-  <VeilResourceCard class="resource-overview" :data-metric="metric" :aria-label="heading ?? t(METRIC_LABEL_KEYS[metric])">
+  <VeilResourceCard
+    class="resource-overview"
+    :data-metric="metric"
+    :aria-label="heading ?? t(METRIC_LABEL_KEYS[metric])"
+  >
     <button
       v-if="interactive"
       type="button"

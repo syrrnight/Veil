@@ -123,7 +123,10 @@ defineEmits<{ cancel: [] }>();
       </span>
     </div>
     <div class="activity-track" :class="{ determinate: hasDeterminateProgress }">
-      <span class="veil-operational-motion" :style="hasDeterminateProgress ? { width: `${checkPercent}%` } : undefined" />
+      <span
+        class="veil-operational-motion"
+        :style="hasDeterminateProgress ? { width: `${checkPercent}%` } : undefined"
+      />
     </div>
     <div
       v-if="showTraversalDetails !== false && hasDeterminateProgress && progress"

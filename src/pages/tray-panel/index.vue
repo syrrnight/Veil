@@ -30,9 +30,7 @@ const { t } = useI18n({ useScope: 'global' });
 const store = useTrayPanelStore();
 const residentSettings = useResidentSettingsStore();
 const temperatureEnabled = computed(() => !OperatingSystemService.isWindows());
-const temperatureSupported = computed(
-  () => !OperatingSystemService.isLinux() && !OperatingSystemService.isWindows()
-);
+const temperatureSupported = computed(() => !OperatingSystemService.isLinux() && !OperatingSystemService.isWindows());
 const appStore = useAppStore();
 const memorySettings = useMemoryReleaseStore();
 const settingsOpen = ref(false);

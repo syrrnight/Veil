@@ -8,6 +8,17 @@ Veil is a cross-platform desktop app for disk analysis, cleanup, privacy, and sy
 
 Maintainer: night
 
+## Project map
+
+- `src/pages/` contains the screens people use.
+- `src/components/` contains reusable screen pieces.
+- `src/entrypoints/` contains the small HTML files for Veil's tray, memory, and floating monitor windows.
+- `src-tauri/` contains the desktop engine and platform code.
+- `public/` contains the app icon and other static files.
+- `scripts/` contains build and cleanup helpers.
+- `config/` contains build, type-check, lint, and test settings.
+- `tests/` contains shared test data and integration checks.
+
 ## What Veil does
 
 - Find large files, exact duplicates, and application caches.
@@ -28,7 +39,7 @@ The network panel can ask Cloudflare at https://www.cloudflare.com/cdn-cgi/trace
 Veil checks for signed update manifests and release assets on GitHub Releases:
 https://github.com/syrrnight/Veil/releases
 
-The Tauri updater key is stored in the `TAURI_SIGNING_PRIVATE_KEY` GitHub Actions secret. Keep the local `.veil-updater.key` backup private; losing it prevents future updates from matching this app's public key. Windows installers are distributed without Authenticode signing. Windows CPU temperature sensor installation and Explorer context-menu integration are not included. Tauri updater metadata remains signed independently so the app can verify update downloads.
+The Tauri updater key is stored in the `TAURI_SIGNING_PRIVATE_KEY` GitHub Actions secret. Keep the local `.local/secrets/veil-updater.key` backup private; losing it prevents future updates from matching this app's public key. Windows installers are distributed without Authenticode signing. Windows CPU temperature sensor installation and Explorer context-menu integration are not included. Tauri updater metadata remains signed independently so the app can verify update downloads.
 
 ## Development
 

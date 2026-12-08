@@ -51,7 +51,11 @@ pub fn prepare(app: &tauri::AppHandle, preferences: &ResidentPreferences) -> tau
     #[cfg(windows)]
     state.click_through.store(false, Ordering::Relaxed);
     let builder =
-        WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("floating-monitor.html".into()))
+        WebviewWindowBuilder::new(
+            app,
+            LABEL,
+            WebviewUrl::App("src/entrypoints/floating-monitor.html".into()),
+        )
             .title(localized_title(
                 &crate::services::native_labels::NativeLabels::load(app).locale,
             ))

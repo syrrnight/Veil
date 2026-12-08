@@ -22,7 +22,11 @@ pub fn open(app: &tauri::AppHandle) -> tauri::Result<()> {
             (320.0, 300.0)
         };
         let window =
-            WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("memory-settings.html".into()))
+            WebviewWindowBuilder::new(
+                app,
+                LABEL,
+                WebviewUrl::App("src/entrypoints/memory-settings.html".into()),
+            )
                 .title("Veil")
                 .inner_size(520.0, height)
                 .min_inner_size(420.0, minimum_height)

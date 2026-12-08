@@ -1,11 +1,6 @@
 import { defineStore } from 'pinia';
 import { markRaw } from 'vue';
-import type {
-  AiContext,
-  AiErrorCode,
-  AiSettings,
-  AiSubject,
-} from '@/lib/models/ai/ai';
+import type { AiContext, AiErrorCode, AiSettings, AiSubject } from '@/lib/models/ai/ai';
 import { AiService, AiSession } from '@/lib/services/ai/ai-service';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { aiErrorCode } from '@/lib/utils/ai/ai-error';

@@ -103,7 +103,8 @@ describe('analysis coverage', () => {
     const host = {
       render: () =>
         h(KeepAlive, null, {
-          default: () => (active.value ? h(VeilAnalysisCoverage, { result: result() }) : h('section', 'alternate page')),
+          default: () =>
+            active.value ? h(VeilAnalysisCoverage, { result: result() }) : h('section', 'alternate page'),
         }),
     };
     const wrapper = mount(host, { global: { plugins: [i18n], stubs } });

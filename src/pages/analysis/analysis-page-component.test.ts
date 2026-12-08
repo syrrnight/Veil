@@ -411,7 +411,10 @@ describe('analysis page', () => {
       cancelling: false,
       deleting: false,
     };
-    const options = { props, global: { plugins: [i18n], stubs: { VeilPageShell: { template: '<div><slot /></div>' } } } };
+    const options = {
+      props,
+      global: { plugins: [i18n], stubs: { VeilPageShell: { template: '<div><slot /></div>' } } },
+    };
     const wrapper = shallowMount(AnalysisPage, options);
     try {
       const chart = wrapper.getComponent(VeilAnalysisVisualPane);

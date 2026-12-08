@@ -165,7 +165,11 @@ describe('analysis folder pane virtual scrolling', () => {
         attachTo: document.body,
         global: {
           plugins: [i18n],
-          stubs: { VeilAnalysisEntryIcon: true, VeilIcon: true, VeilIconAction: { template: '<button><slot /></button>' } },
+          stubs: {
+            VeilAnalysisEntryIcon: true,
+            VeilIcon: true,
+            VeilIconAction: { template: '<button><slot /></button>' },
+          },
         },
       }
     );
@@ -356,7 +360,11 @@ describe('analysis folder pane selection', () => {
       },
       global: {
         plugins: [i18n],
-        stubs: { VeilAnalysisEntryIcon: true, VeilIcon: true, VeilIconAction: { template: '<button><slot /></button>' } },
+        stubs: {
+          VeilAnalysisEntryIcon: true,
+          VeilIcon: true,
+          VeilIconAction: { template: '<button><slot /></button>' },
+        },
       },
     });
     try {
