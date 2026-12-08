@@ -17,13 +17,13 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - platform: macos-15
-            args: ''
-          - platform: macos-15-intel
+          - platform: windows-latest
             args: ''
           - platform: ubuntu-22.04
             args: ''
-          - platform: windows-latest
+          - platform: macos-15-intel
+            args: ''
+          - platform: macos-15
             args: ''
     runs-on: ${{ matrix.platform }}
     steps:
