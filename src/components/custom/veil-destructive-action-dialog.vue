@@ -1,0 +1,202 @@
+<script setup lang="ts">
+import VeilTooltip from '@/components/custom/veil-tooltip.vue';
+import VeilDialogContent from '@/components/custom/veil-dialog-content.vue';
+import VeilDialogFooter from '@/components/custom/veil-dialog-footer.vue';
+import VeilDialogHeader from '@/components/custom/veil-dialog-header.vue';
+import VeilSpinner from '@/components/custom/veil-spinner.vue';
+import VeilIcon from '@/components/icons/veil-icon.vue';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { ICON_NAMES } from '@/lib/models/presentation/ui';
+
+const props = withDefaults(
+  defineProps<{
+    open: boolean;
+    title: string;
+    description: string;
+    summaryLabel?: string;
+    summaryValue?: string;
+    summaryValueHint?: string;
+    note?: string;
+    cancelLabel: string;
+    confirmLabel: string;
+    busy?: boolean;
+    loading?: boolean;
+    loadingLabel?: string;
+    showDetails?: boolean;
+  }>(),
+  {
+    summaryLabel: '',
+    summaryValue: '',
+    summaryValueHint: '',
+    note: '',
+    busy: false,
+    loading: false,
+    loadingLabel: '',
+    showDetails: false,
+  }
+);
+
+const emit = defineEmits<{
+  'update:open': [value: boolean];
+  confirm: [];
+}>();
+
+function focusCancel(event: Event) {
+  if (!props.summaryValueHint || props.showDetails) return;
+  // Keep the hint closed on entry and retain the safe action as initial focus.
+  const cancel = (event.target as HTMLElement).querySelector<HTMLButtonElement>('[data-destructive-cancel]');
+  if (cancel && !cancel.disabled) {
+    event.preventDefault();
+    cancel.focus();
+  }
+}
+
+function updateOpen(open: boolean) {
+  // A destructive command continues in Core after confirmation. Keep its
+  // activity dialog visible until the owning Store settles so Escape, an
+  // outside click, or the close control cannot hide the only progress signal.
+  if (!open && props.busy) return;
+  emit('update:open', open);
+}
+</script>
+
+<template>
+  <Dialog :open="open" @update:open="updateOpen">
+    <!-- Shared hierarchy keeps risk, target summary, and actions consistent. -->
+    <VeilDialogContent
+      class="flex min-h-0 flex-col"
+      :size="showDetails ? 'large' : 'standard'"
+      :show-close="!busy"
+      @open-auto-focus="focusCancel"
+    >
+      <VeilDialogHeader class="flex-none" variant="alert">
+        <div class="destructive-dialog-icon" aria-hidden="true">
+          <VeilIcon :name="ICON_NAMES.trash" :size="20" />
+        </div>
+        <div class="veil-dialog-header-copy">
+          <DialogTitle>{{ title }}</DialogTitle>
+          <DialogDescription>{{ description }}</DialogDescription>
+        </div>
+      </VeilDialogHeader>
+
+      <div v-if="summaryLabel || summaryValue" class="destructive-dialog-summary" aria-live="polite">
+        <VeilTooltip :text="summaryLabel"
+          ><strong>
+            <VeilSpinner v-if="loading || busy" />
+            <span class="destructive-dialog-summary-label">
+              {{ loading && loadingLabel ? loadingLabel : summaryLabel }}
+            </span>
+          </strong></VeilTooltip
+        >
+        <span class="destructive-dialog-summary-value">
+          {{ summaryValue }}
+          <VeilTooltip v-if="summaryValueHint" :text="summaryValueHint">
+            <button
+              type="button"
+              :aria-label="summaryValueHint"
+              class="inline-flex size-6 shrink-0 items-center justify-center rounded-sm hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <VeilIcon :name="ICON_NAMES.info" :size="14" aria-hidden="true" />
+            </button>
+          </VeilTooltip>
+        </span>
+      </div>
+      <p v-if="note" class="destructive-dialog-note">
+        <VeilIcon :name="ICON_NAMES.info" :size="15" />
+        <span>{{ note }}</span>
+      </p>
+      <div v-if="(showDetails && $slots.default) || $slots.details" class="destructive-dialog-content">
+        <slot name="details"><slot /></slot>
+      </div>
+
+      <VeilDialogFooter v-if="!showDetails" class="destructive-dialog-footer">
+        <Button data-destructive-cancel variant="outline" type="button" :disabled="busy" @click="updateOpen(false)">
+          {{ cancelLabel }}
+        </Button>
+        <Button variant="destructive" type="button" :disabled="busy || loading" @click="emit('confirm')">
+          <VeilSpinner v-if="busy" />
+          {{ confirmLabel }}
+        </Button>
+      </VeilDialogFooter>
+    </VeilDialogContent>
+  </Dialog>
+</template>
+
+<style scoped>
+@reference "@assets/main.css";
+
+.destructive-dialog-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 10px;
+  @apply text-destructive-text;
+  background: var(--surface-destructive-subtle);
+}
+
+.destructive-dialog-summary {
+  display: flex;
+  min-width: 0;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 var(--layout-dialog-body-inline-padding) 10px;
+  border-width: 1px;
+  border-radius: 10px;
+  padding: 9px 12px;
+  @apply border-border bg-muted/60;
+}
+
+.destructive-dialog-summary strong {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+}
+
+.destructive-dialog-summary-label {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.destructive-dialog-summary-value {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  @apply text-muted-foreground;
+}
+
+.destructive-dialog-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 var(--layout-dialog-body-inline-padding) 12px;
+  @apply text-muted-foreground;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.destructive-dialog-note :deep(svg) {
+  flex: none;
+  margin-top: 1px;
+  @apply text-primary-text;
+}
+
+.destructive-dialog-content {
+  min-height: 0;
+  margin: 0 var(--layout-dialog-body-inline-padding) 14px;
+  overflow: hidden;
+}
+
+.destructive-dialog-footer :deep(button) {
+  min-width: 96px;
+}
+</style>

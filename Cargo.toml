@@ -1,0 +1,32 @@
+[workspace]
+members = [
+  "src-tauri",
+  "src-tauri/crates/veil-core",
+  "src-tauri/crates/veil-cli",
+  "src-tauri/crates/veil-platform",
+  "src-tauri/crates/veil-privileged-protocol",
+  "src-tauri/crates/veil-privileged",
+  "src-tauri/xtask",
+]
+resolver = "2"
+
+[workspace.package]
+version = "3.0.0"
+edition = "2021"
+rust-version = "1.99.0"
+authors = ["night"]
+license = "GPL-3.0-only"
+repository = "https://github.com/syrrnight/Veil"
+homepage = "https://github.com/syrrnight/Veil"
+
+# Filesystem traversal and content hashing are exercised directly from the desktop development
+# build. Optimizing only these performance-critical packages keeps UI iteration responsive while
+# preserving debug assertions and avoiding release-level compilation for unrelated dependencies.
+[profile.dev.package.veil-core]
+opt-level = 2
+
+[profile.dev.package.veil-platform]
+opt-level = 2
+
+[profile.dev.package.blake3]
+opt-level = 3

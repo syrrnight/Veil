@@ -1,0 +1,4 @@
+LIBRARY VeilExplorer
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

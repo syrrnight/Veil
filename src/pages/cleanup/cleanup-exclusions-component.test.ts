@@ -1,0 +1,272 @@
+// @vitest-environment happy-dom
+
+import { flushPromises, shallowMount } from '@vue/test-utils';
+import { createPinia, setActivePinia } from 'pinia';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import VeilScanExclusionLink from '@/components/custom/veil-scan-exclusion-link.vue';
+import VeilPermissionGuidance from '@/components/custom/veil-permission-guidance.vue';
+import { i18n } from '@/i18n';
+import type { PresentedCleanupScanResult } from '@/lib/models/cleanup/cleanup';
+import { LANGUAGE_IDS } from '@/lib/models/settings/settings';
+import { FileManagerService } from '@/lib/services/filesystem/file-manager-service';
+import { MACOS_PRIVACY_DESTINATION_IDS } from '@/lib/models/settings/macos-permissions';
+import { MacOsPermissionService } from '@/lib/services/settings/macos-permission-service';
+import { useCleanupStore } from '@/stores/cleanup-store';
+import { useCustomCleanupStore } from '@/stores/custom-cleanup-store';
+import { useAppStore } from '@/stores/app-store';
+import { PreferenceStorageService } from '@/lib/services/settings/preference-storage-service';
+import { ThemeService } from '@/lib/services/settings/theme-service';
+
+import CleanupPage from './index.vue';
+import VeilIncompleteScanGuidance from './components/veil-incomplete-scan-guidance.vue';
+
+const { platformMock } = vi.hoisted(() => ({ platformMock: vi.fn(() => 'macos') }));
+vi.mock('@tauri-apps/plugin-os', () => ({ platform: platformMock }));
+
+const scan: PresentedCleanupScanResult = {
+  schemaVersion: '1.10',
+  customScanId: null,
+  scannedAtMs: 1,
+  disk: { name: 'Fixture', mountPoint: '/scan', totalBytes: 100, usedBytes: 50, availableBytes: 50 },
+  rules: [],
+  applicationIcons: [],
+  warningCount: 0,
+  accessLimited: false,
+  readFailureCount: 0,
+  safeBytes: 0,
+  reclaimableBytes: 0,
+  applicabilityElapsedMs: 0,
+  applicableRuleCount: 0,
+  filteredRuleCount: 0,
+  inventoryApplicationCount: 0,
+  inventoryProcessCount: 0,
+  elapsedMs: 0,
+};
+
+beforeEach(() => {
+  platformMock.mockReturnValue('macos');
+  i18n.global.locale.value = LANGUAGE_IDS.enUS;
+  setActivePinia(createPinia());
+  useCustomCleanupStore().initialized = true;
+  vi.spyOn(PreferenceStorageService, 'saveSettings').mockResolvedValue();
+  vi.spyOn(ThemeService, 'apply').mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  i18n.global.locale.value = LANGUAGE_IDS.enUS;
+  vi.restoreAllMocks();
+});
+
+async function mountPage(snapshot: PresentedCleanupScanResult) {
+  // Resolve the page's async result component before the test environment is torn down.
+  await import('./components/veil-cleanup-rule-groups.vue');
+  return shallowMount(CleanupPage, {
+    props: {
+      busy: false,
+      disk: scan.disk,
+      disks: [],
+      leftovers: null,
+      leftoverResult: null,
+      scanningLeftovers: false,
+      deletingLeftovers: false,
+      loadingMessage: '',
+      operation: 'idle',
+      progress: null,
+      result: null,
+      scan: snapshot,
+      scanScope: { mode: 'standard' },
+      selectedBytes: 0,
+      selectedRuleIds: [],
+      sourceSelections: [],
+      closingApplications: false,
+      closeResult: null,
+      privilegedScanRuleId: null,
+    },
+    global: {
+      plugins: [i18n],
+      stubs: {
+        VeilPageShell: { template: '<div><slot /></div>' },
+        VeilResultWorkspace: { template: '<div><slot name="summary" /><slot /></div>' },
+        VeilResultSummary: {
+          template:
+            '<div><div data-test="summary-status"><slot name="status" /></div><div data-test="summary-actions"><slot name="actions" /></div></div>',
+        },
+      },
+    },
+  });
+}
+
+describe('deep cleanup scan notices', () => {
+  it('shows the scan snapshot exclusion link and opens its settings', async () => {
+    const store = useCleanupStore();
+    const wrapper = await mountPage(scan);
+
+    expect(wrapper.findComponent(VeilScanExclusionLink).exists()).toBe(false);
+    store.scanExcludedFolders = ['/scan/private'];
+    await flushPromises();
+
+    expect(wrapper.get('[data-test="summary-status"]').findComponent(VeilScanExclusionLink).exists()).toBe(true);
+    expect(wrapper.get('[data-test="summary-actions"]').findComponent(VeilScanExclusionLink).exists()).toBe(false);
+    wrapper.getComponent(VeilScanExclusionLink).vm.$emit('open');
+    expect(wrapper.emitted('openExclusions')).toHaveLength(1);
+
+    await wrapper.setProps({ scan: null });
+    expect(wrapper.findComponent(VeilScanExclusionLink).exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it.each(Object.values(LANGUAGE_IDS))(
+    'offers permission checks for possible macOS privacy restrictions in %s',
+    async locale => {
+      i18n.global.locale.value = locale;
+      const openSettings = vi.spyOn(MacOsPermissionService, 'openPrivacySettings').mockResolvedValue();
+      const wrapper = await mountPage({ ...scan, warningCount: 1, accessLimited: true, readFailureCount: 1 });
+      await flushPromises();
+
+      const guidance = wrapper.getComponent(VeilPermissionGuidance);
+      expect(guidance.props('modelValue')).toBe(true);
+      expect(guidance.props('summary')).toBe(i18n.global.t('fullDiskAccessGuidance.summary'));
+      expect(guidance.props('title')).toBe(i18n.global.t('fullDiskAccessGuidance.title'));
+      expect(guidance.props('instructions')).toBe(i18n.global.t('fullDiskAccessGuidance.instructions'));
+      expect(guidance.props('openSettingsLabel')).toBe(i18n.global.t('fullDiskAccessGuidance.openSettings'));
+      expect(wrapper.get('[data-test="summary-status"]').text()).toBe('');
+      expect(wrapper.get('[data-test="summary-actions"]').findComponent(VeilPermissionGuidance).exists()).toBe(true);
+      expect(wrapper.text()).not.toContain(i18n.global.t('cleanup.permission.otherWarning'));
+      await guidance.props('openSettings')();
+      expect(openSettings).toHaveBeenCalledWith(MACOS_PRIVACY_DESTINATION_IDS.fullDiskAccess);
+
+      expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+      await wrapper.setProps({ scan: { ...scan, scannedAtMs: 2 } });
+      expect(wrapper.findComponent(VeilPermissionGuidance).exists()).toBe(false);
+      wrapper.unmount();
+      openSettings.mockRestore();
+    }
+  );
+  it.each(['macos', 'windows', 'linux'])('offers generic read-failure details on %s', async platform => {
+    platformMock.mockReturnValue(platform);
+    const openLogs = vi.spyOn(FileManagerService, 'openApplicationLogs').mockResolvedValue();
+    const details = [
+      {
+        path: '/fixture/blocked',
+        stage: 'openDirectory' as const,
+        reason: 'permissionDenied' as const,
+        osError: 13,
+        error: 'Permission denied (os error 13)',
+        privacyRestrictionPossible: false,
+      },
+    ];
+    const wrapper = await mountPage({
+      ...scan,
+      warningCount: 6,
+      accessLimited: false,
+      readFailureCount: 6,
+      readFailureDetails: details,
+    });
+    expect(wrapper.findComponent(VeilPermissionGuidance).exists()).toBe(false);
+    const guidance = wrapper.getComponent(VeilIncompleteScanGuidance);
+    expect(guidance.props('failureCount')).toBe(6);
+    expect(guidance.props('failureDetails')).toEqual(details);
+    guidance.vm.$emit('update:modelValue', true);
+    await flushPromises();
+    expect(guidance.props('modelValue')).toBe(true);
+    guidance.vm.$emit('openLogs');
+    await flushPromises();
+    expect(openLogs).toHaveBeenCalledOnce();
+    guidance.vm.$emit('retry');
+    await vi.waitFor(() => {
+      expect(wrapper.emitted('scan')?.at(-1)).toEqual([{ mode: 'standard' }]);
+    });
+    await wrapper.setProps({ scan: { ...scan, scannedAtMs: 2 } });
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it('switches from ordinary read failures to permission guidance when a later scan observes restricted access', async () => {
+    const wrapper = await mountPage({ ...scan, readFailureCount: 6 });
+    expect(wrapper.findComponent(VeilPermissionGuidance).exists()).toBe(false);
+    const incomplete = wrapper.getComponent(VeilIncompleteScanGuidance);
+    incomplete.vm.$emit('update:modelValue', true);
+    await flushPromises();
+
+    await wrapper.setProps({ scan: { ...scan, scannedAtMs: 2, accessLimited: true, readFailureCount: 1 } });
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    expect(wrapper.getComponent(VeilPermissionGuidance).props('modelValue')).toBe(true);
+
+    await wrapper.setProps({ scan: { ...scan, scannedAtMs: 3, readFailureCount: 6 } });
+    expect(wrapper.findComponent(VeilPermissionGuidance).exists()).toBe(false);
+    expect(wrapper.getComponent(VeilIncompleteScanGuidance).props('modelValue')).toBe(false);
+    wrapper.unmount();
+  });
+
+  it('does not turn intentional safety skips into read-failure notices', async () => {
+    const wrapper = await mountPage({ ...scan, warningCount: 3 });
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    expect(wrapper.findComponent(VeilPermissionGuidance).exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it('saves the hide choice without closing the current details, then hides future read-failure notices', async () => {
+    const snapshot = { ...scan, readFailureCount: 80, permissionDeniedReadFailureCount: 79 };
+    const wrapper = await mountPage(snapshot);
+    const guidance = wrapper.getComponent(VeilIncompleteScanGuidance);
+    guidance.vm.$emit('update:modelValue', true);
+    await flushPromises();
+    guidance.vm.$emit('update:hideReadFailureAlerts', true);
+    await flushPromises();
+    expect(useAppStore().settings.hideCleanupReadFailureAlerts).toBe(true);
+    expect(PreferenceStorageService.saveSettings).toHaveBeenCalledWith(
+      expect.objectContaining({ hideCleanupReadFailureAlerts: true })
+    );
+    expect(wrapper.getComponent(VeilIncompleteScanGuidance).props('modelValue')).toBe(true);
+    guidance.vm.$emit('update:modelValue', false);
+    await flushPromises();
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    await wrapper.setProps({ scan: { ...snapshot, scannedAtMs: 2, accessLimited: true } });
+    expect(wrapper.findComponent(VeilPermissionGuidance).exists()).toBe(false);
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    useAppStore().settings.hideCleanupReadFailureAlerts = false;
+    await flushPromises();
+    expect(wrapper.getComponent(VeilPermissionGuidance).props('modelValue')).toBe(true);
+    wrapper.unmount();
+  });
+
+  it('hides mixed read failures without discarding their diagnostics', async () => {
+    useAppStore().settings.hideCleanupReadFailureAlerts = true;
+    const snapshot = {
+      ...scan,
+      accessLimited: true,
+      readFailureCount: 80,
+      permissionDeniedReadFailureCount: 79,
+      readFailureDetails: Array.from({ length: 50 }, (_, index) => ({
+        path: `/fixture/${index}`,
+        stage: 'openDirectory' as const,
+        reason: 'permissionDenied' as const,
+        osError: 13,
+        error: 'Permission denied',
+        privacyRestrictionPossible: false,
+      })),
+    };
+    const wrapper = await mountPage(snapshot);
+    expect(wrapper.findComponent(VeilPermissionGuidance).exists()).toBe(false);
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    expect(wrapper.props('scan')).toEqual(snapshot);
+    useAppStore().settings.hideCleanupReadFailureAlerts = false;
+    await flushPromises();
+    expect(wrapper.getComponent(VeilPermissionGuidance).props('modelValue')).toBe(true);
+    wrapper.unmount();
+  });
+
+  it.each(['macos', 'windows', 'linux'])('hides older and non-permission read failures on %s', async platform => {
+    platformMock.mockReturnValue(platform);
+    useAppStore().settings.hideCleanupReadFailureAlerts = true;
+    const wrapper = await mountPage({ ...scan, readFailureCount: 43 });
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    await wrapper.setProps({ scan: { ...scan, readFailureCount: 2, permissionDeniedReadFailureCount: 0 } });
+    expect(wrapper.findComponent(VeilIncompleteScanGuidance).exists()).toBe(false);
+    useAppStore().settings.hideCleanupReadFailureAlerts = false;
+    await flushPromises();
+    expect(wrapper.getComponent(VeilIncompleteScanGuidance).props('failureCount')).toBe(2);
+    wrapper.unmount();
+  });
+});

@@ -1,0 +1,81 @@
+name: Release Veil
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build ${{ matrix.platform }}
+    env:
+      VEIL_PRIVILEGED_SIGN_COMMAND: ${{ secrets.VEIL_PRIVILEGED_SIGN_COMMAND }}
+      VEIL_EXPLORER_SIGN_COMMAND: ${{ secrets.VEIL_EXPLORER_SIGN_COMMAND }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target aarch64-apple-darwin
+          - platform: macos-latest
+            args: --target x86_64-apple-darwin
+          - platform: ubuntu-22.04
+            args: ''
+          - platform: windows-latest
+            args: ''
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libxdo-dev \
+            build-essential \
+            curl wget file xdg-utils binutils python3 patchelf
+
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and publish signed release assets
+        if: runner.os != 'Windows' || (env.VEIL_PRIVILEGED_SIGN_COMMAND != '' && env.VEIL_EXPLORER_SIGN_COMMAND != '')
+        uses: tauri-apps/tauri-action@v1.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        with:
+          tagName: v__VERSION__
+          releaseName: Veil v__VERSION__
+          releaseBody: Signed Veil installers and automatic update metadata.
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
+
+      - name: Skip Windows release until trusted helper signing is configured
+        if: runner.os == 'Windows' && (env.VEIL_PRIVILEGED_SIGN_COMMAND == '' || env.VEIL_EXPLORER_SIGN_COMMAND == '')
+        shell: pwsh
+        run: Write-Output "::notice title=Windows release skipped::Set both VEIL_PRIVILEGED_SIGN_COMMAND and VEIL_EXPLORER_SIGN_COMMAND to trusted Authenticode signers before publishing Windows updates."

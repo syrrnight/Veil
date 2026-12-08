@@ -1,0 +1,25 @@
+pub(crate) mod ai;
+pub(crate) mod analysis;
+pub(crate) mod app_distribution;
+pub(crate) mod app_updates;
+pub(crate) mod application_restart;
+pub(crate) mod applications;
+pub(crate) mod cleanup;
+pub(crate) mod duplicate_files;
+pub(crate) mod error;
+pub(crate) mod explorer_integration;
+pub(crate) mod file_icons;
+pub(crate) mod file_manager;
+pub(crate) mod folder_selection;
+pub(crate) mod history;
+pub(crate) mod large_files;
+pub(crate) mod network_addresses;
+pub(crate) mod permanent_delete;
+pub(crate) mod privacy;
+pub(crate) mod resident;
+pub(crate) mod startup;
+pub(crate) mod system_maintenance;
+pub(crate) mod system_settings;
+pub(crate) mod volumes;
+
+pub(crate) mod windows_monitoring;

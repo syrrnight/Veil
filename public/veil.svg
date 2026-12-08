@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Veil</title>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#25324d"/>
+      <stop offset="0.52" stop-color="#101a30"/>
+      <stop offset="1" stop-color="#090e1b"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.48" stop-color="#dce8ff"/>
+      <stop offset="1" stop-color="#91afff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(490 364) rotate(90) scale(480)">
+      <stop stop-color="#7b9fff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#7b9fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#020714" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#ground)"/>
+  <rect width="1024" height="1024" rx="228" fill="url(#glow)"/>
+  <path d="M229 290c104 0 145 353 283 470 139-117 179-470 283-470"
+        fill="none" stroke="url(#fold)" stroke-width="72" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-shadow)"/>
+  <path d="M324 300c72 79 88 262 188 374 101-112 116-295 188-374"
+        fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="512" cy="782" r="15" fill="#a9c0ff" fill-opacity="0.92"/>
+</svg>

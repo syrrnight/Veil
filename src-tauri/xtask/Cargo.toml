@@ -1,0 +1,13 @@
+[package]
+name = "xtask"
+version.workspace = true
+description = "Veil repository maintenance tasks"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+blake3 = "1.8.7"
+veil-core = { path = "../crates/veil-core" }
+veil-platform = { path = "../crates/veil-platform" }
+serde_json = "1.0.151"
