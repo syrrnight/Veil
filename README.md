@@ -37,3 +37,5 @@ Install the Node.js and Rust toolchains, then install the locked frontend depend
 ## License
 
 Veil is distributed under GPL-3.0-only. See LICENSE for the full license text.
+
+Veil is a fork of [MangoDisk](https://github.com/harry0703/MangoDisk).

@@ -109,7 +109,13 @@ pub fn open(
             .focused(initially_visible)
             .build()?;
         #[cfg(windows)]
-        crate::webview_recovery::install(&window);
+        {
+            // The bundle icon sets the EXE and installer artwork. Set the native
+            // window icon too so Windows uses the Veil artwork for its taskbar button.
+            let icon = tauri::image::Image::from_bytes(include_bytes!("../../icons/128x128.png"))?;
+            window.set_icon(icon)?;
+            crate::webview_recovery::install(&window);
+        }
         #[cfg(not(windows))]
         let _ = window;
         // The state plugin also locks its cache in the main-thread window-ready
