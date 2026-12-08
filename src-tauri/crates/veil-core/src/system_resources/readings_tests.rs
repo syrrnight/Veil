@@ -259,7 +259,7 @@ fn cached_native_temperature_preserves_history_and_original_freshness() {
             celsius: 48.0,
             sensor_count: 1,
             kind: CpuTemperatureKind::Package,
-            source: CpuTemperatureSource::IntelDtsPawnIo,
+            source: CpuTemperatureSource::LinuxHwmon,
             sampled_at_ms: Some(sampled_at_ms),
         })),
     };
@@ -289,7 +289,7 @@ fn native_temperature_rejects_future_or_expired_sample_timestamps() {
                 temperature: Some(Ok(CpuTemperature {
                     celsius: 50.0,
                     kind: CpuTemperatureKind::Package,
-                    source: CpuTemperatureSource::IntelDtsPawnIo,
+                    source: CpuTemperatureSource::LinuxHwmon,
                     sensor_count: 1,
                     sampled_at_ms: Some(sampled_at_ms),
                 })),

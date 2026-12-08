@@ -30,10 +30,8 @@ impl ResidentState {
             && (cfg!(any(target_os = "macos", windows))
                 || (DisplayMetricId::Gpu.supported_on_platform()
                     && (preferences.shows(MetricId::Gpu) || panel_open)));
-        // Display selection must not interrupt real temperature history. Windows
-        // requires explicit capability consent even when resident display is hidden.
-        let temperature_sampling = (cfg!(windows) && preferences.windows_cpu_temperature_enabled)
-            || (cfg!(target_os = "macos") && preferences.enabled);
+        // Windows CPU sensors require a privileged helper that Veil no longer ships.
+        let temperature_sampling = cfg!(target_os = "macos") && preferences.enabled;
         MetricId::ALL.map(|metric| Demand {
             frequency: metric == MetricId::Cpu
                 && preferences.enabled

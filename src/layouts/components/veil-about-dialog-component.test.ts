@@ -35,7 +35,6 @@ it('opens third-party licenses from About and closes the child without dismissin
     { attachTo: document.body, global: { plugins: [i18n] } }
   );
   await flushPromises();
-  expect(document.body.textContent).not.toContain('Bundled PawnIO components');
   const entry = [...document.body.querySelectorAll('button')].find(
     button => button.textContent?.trim() === i18n.global.t('thirdPartyLicenses.title')
   );
@@ -44,7 +43,6 @@ it('opens third-party licenses from About and closes the child without dismissin
   await vi.dynamicImportSettled();
   await flushPromises();
   await flushPromises();
-  expect(document.body.textContent).toContain('PawnIO Modules');
   expect(document.body.textContent).toContain(i18n.global.t('thirdPartyLicenses.readLicense'));
   const dialogs = document.body.querySelectorAll<HTMLElement>('[data-slot="dialog-content"]');
   expect(dialogs).toHaveLength(2);

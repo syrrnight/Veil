@@ -5,7 +5,6 @@ import { emptyReadings } from '@/lib/utils/system-resources/system-resources';
 export function preferencesFixture(): ResidentPreferences {
   return {
     schemaVersion: 42,
-    windowsCpuTemperatureEnabled: false,
     revision: 0,
     enabled: true,
     showIcon: true,

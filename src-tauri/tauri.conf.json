@@ -1,13 +1,13 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Veil",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "identifier": "app.veil.desktop",
   "mainBinaryName": "Veil",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://127.0.0.1:1420",
-    "beforeBuildCommand": "pnpm build:frontend && node scripts/build-privileged.mjs --release",
+    "beforeBuildCommand": "pnpm build:frontend",
     "frontendDist": "../dist"
   },
   "app": {

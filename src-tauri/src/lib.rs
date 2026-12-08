@@ -142,10 +142,6 @@ pub fn run() {
             if webview_update_required {
                 return;
             }
-            #[cfg(windows)]
-            if services::analysis_launch::receive(app, &args) {
-                return;
-            }
             if !resident::main_window::is_background_launch(args) {
                 resident::main_window::request(
                     app,
@@ -169,7 +165,6 @@ pub fn run() {
     let builder = builder.plugin(tauri_plugin_prevent_default::init());
     let app = builder
         .manage(resident::main_window::MainWindowState::default())
-        .manage(services::analysis_launch::State::default())
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             Some(vec![resident::main_window::BACKGROUND_ARGUMENT]),
@@ -207,9 +202,6 @@ pub fn run() {
                 .build(),
         )
         .invoke_handler(tauri::generate_handler![
-            commands::explorer_integration::explorer_integration_status,
-            commands::explorer_integration::explorer_integration_set_enabled,
-            commands::explorer_integration::take_analysis_launch,
             commands::resident::monitoring_get_reading,
             commands::network_addresses::monitoring_network_addresses,
             commands::resident::monitoring_reset_network_traffic,
@@ -227,9 +219,6 @@ pub fn run() {
             commands::resident::resident_floating_menu,
             commands::resident::resident_floating_drag,
             commands::resident::resident_floating_page,
-            commands::windows_monitoring::windows_monitoring_observe,
-            commands::windows_monitoring::windows_monitoring_install,
-            commands::windows_monitoring::windows_monitoring_uninstall,
             commands::resident::resident_get_display_status,
             commands::resident::resident_get_taskbar_monitors,
             commands::resident::resident_identify_taskbar_monitors,
@@ -385,8 +374,6 @@ pub fn run() {
             // Store the initial request before the normal foreground startup
             // creates its WebView. Early notifications or another open request
             // can race the window manager during setup.
-            #[cfg(windows)]
-            services::analysis_launch::queue(app.handle(), &std::env::args().collect::<Vec<_>>());
             resident::install(app.handle())?;
             services::app_updates::start(app.handle());
             let login_launch = resident::main_window::is_background_launch(std::env::args());

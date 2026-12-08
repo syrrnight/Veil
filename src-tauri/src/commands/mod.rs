@@ -7,7 +7,6 @@ pub(crate) mod applications;
 pub(crate) mod cleanup;
 pub(crate) mod duplicate_files;
 pub(crate) mod error;
-pub(crate) mod explorer_integration;
 pub(crate) mod file_icons;
 pub(crate) mod file_manager;
 pub(crate) mod folder_selection;
@@ -21,5 +20,3 @@ pub(crate) mod startup;
 pub(crate) mod system_maintenance;
 pub(crate) mod system_settings;
 pub(crate) mod volumes;
-
-pub(crate) mod windows_monitoring;

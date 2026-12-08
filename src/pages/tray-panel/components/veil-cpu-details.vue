@@ -19,7 +19,6 @@ const props = withDefaults(
   }>(),
   { active: true, temperatureEnabled: true, temperatureSupported: true }
 );
-defineEmits<{ configureTemperature: [] }>();
 const { t } = useI18n({ useScope: 'global' });
 const temperatureAvailable = computed(
   () =>
@@ -109,15 +108,8 @@ const facts = computed(() => {
     <template v-if="!temperatureAvailable" #placeholder>
       <div class="temperature-placeholder" role="status">
         <span>{{
-          t(
-            !temperatureEnabled
-              ? 'windowsMonitoring.collectionOff'
-              : METRIC_STATUS_KEYS[reading.cpuTemperature.status === 'ready' ? 'stale' : reading.cpuTemperature.status]
-          )
+          t(METRIC_STATUS_KEYS[reading.cpuTemperature.status === 'ready' ? 'stale' : reading.cpuTemperature.status])
         }}</span>
-        <button v-if="!temperatureEnabled" type="button" @click="$emit('configureTemperature')">
-          {{ t('windowsMonitoring.goToSettings') }}
-        </button>
       </div>
     </template>
   </VeilTemperatureDetails>

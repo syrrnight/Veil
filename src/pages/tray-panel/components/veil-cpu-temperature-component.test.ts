@@ -40,16 +40,16 @@ describe('CPU temperature presentation', () => {
       wrapper.unmount();
     }
   });
-  it('describes AMD die temperature without the Intel package sensor hint', async () => {
+  it('describes package temperature with the generic sensor hint', async () => {
     const wrapper = render();
     try {
       await wrapper.setProps({
         reading: {
           ...reading(),
-          value: { celsius: 65, kind: 'package', source: 'amdZenPawnIo', sensorCount: 1 },
+          value: { celsius: 65, kind: 'package', source: 'linuxHwmon', sensorCount: 1 },
         },
       });
-      expect(wrapper.getComponent(VeilTooltip).props('text')).toBe(enUS.cpuTemperature.amdZenHint);
+      expect(wrapper.getComponent(VeilTooltip).props('text')).toBe(enUS.cpuTemperature.packageHint);
       expect(wrapper.get('strong').text()).toBe('65°C');
     } finally {
       wrapper.unmount();

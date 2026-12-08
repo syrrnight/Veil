@@ -12,18 +12,15 @@ permissions:
 jobs:
   publish:
     name: Build ${{ matrix.platform }}
-    env:
-      VEIL_PRIVILEGED_SIGN_COMMAND: ${{ secrets.VEIL_PRIVILEGED_SIGN_COMMAND }}
-      VEIL_EXPLORER_SIGN_COMMAND: ${{ secrets.VEIL_EXPLORER_SIGN_COMMAND }}
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
         include:
+          - platform: macos-15
+            args: ''
           - platform: macos-15-intel
-            args: --target aarch64-apple-darwin
-          - platform: macos-15-intel
-            args: --target x86_64-apple-darwin
+            args: ''
           - platform: ubuntu-22.04
             args: ''
           - platform: windows-latest
@@ -44,8 +41,6 @@ jobs:
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.platform == 'macos-15-intel' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -63,8 +58,7 @@ jobs:
       - name: Install JavaScript dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build and publish signed release assets
-        if: runner.os != 'Windows' || (env.VEIL_PRIVILEGED_SIGN_COMMAND != '' && env.VEIL_EXPLORER_SIGN_COMMAND != '')
+      - name: Build and publish release assets
         uses: tauri-apps/tauri-action@v1.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -72,12 +66,7 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: Veil v__VERSION__
-          releaseBody: Signed Veil installers and automatic update metadata.
+          releaseBody: Veil installers and signed automatic update metadata.
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
-
-      - name: Skip Windows release until trusted helper signing is configured
-        if: runner.os == 'Windows' && (env.VEIL_PRIVILEGED_SIGN_COMMAND == '' || env.VEIL_EXPLORER_SIGN_COMMAND == '')
-        shell: pwsh
-        run: Write-Output "::notice title=Windows release skipped::Set both VEIL_PRIVILEGED_SIGN_COMMAND and VEIL_EXPLORER_SIGN_COMMAND to trusted Authenticode signers before publishing Windows updates."

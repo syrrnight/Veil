@@ -133,7 +133,7 @@ mod tests {
         CpuTemperature {
             celsius: 64.0,
             kind: CpuTemperatureKind::Package,
-            source: CpuTemperatureSource::AmdZenPawnIo,
+            source: CpuTemperatureSource::LinuxHwmon,
             sensor_count: 1,
             sampled_at_ms: Some(sampled_at_ms),
         }

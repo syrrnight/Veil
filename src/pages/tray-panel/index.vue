@@ -22,7 +22,6 @@ import type { ResidentDestination, ResidentPanelPage } from '@/lib/models/reside
 import { ResidentService } from '@/lib/services/resident/resident-service';
 import { useTrayPanelStore } from '@/stores/tray-panel-store';
 import { useResidentSettingsStore } from '@/stores/resident-settings-store';
-import { useWindowsMonitoringStore } from '@/stores/windows-monitoring-store';
 import { useAppStore } from '@/stores/app-store';
 import { Dialog } from '@/components/ui/dialog';
 import VeilDialogContent from '@/components/custom/veil-dialog-content.vue';
@@ -30,15 +29,9 @@ import VeilMemoryReleaseSettings from '@/components/memory-release/veil-memory-r
 const { t } = useI18n({ useScope: 'global' });
 const store = useTrayPanelStore();
 const residentSettings = useResidentSettingsStore();
-const windowsMonitoring = useWindowsMonitoringStore();
-const temperatureEnabled = computed(
-  () => !OperatingSystemService.isWindows() || residentSettings.preferences?.windowsCpuTemperatureEnabled === true
-);
+const temperatureEnabled = computed(() => !OperatingSystemService.isWindows());
 const temperatureSupported = computed(
-  () =>
-    !OperatingSystemService.isLinux() &&
-    (!OperatingSystemService.isWindows() ||
-      (windowsMonitoring.observation !== null && windowsMonitoring.observation.state !== 'unsupportedHardware'))
+  () => !OperatingSystemService.isLinux() && !OperatingSystemService.isWindows()
 );
 const appStore = useAppStore();
 const memorySettings = useMemoryReleaseStore();
@@ -198,7 +191,6 @@ async function connect() {
             if (disposed) return;
             panelVisible.value = visible;
             if (visible && OperatingSystemService.isWindows()) void residentSettings.load();
-            if (visible && OperatingSystemService.isWindows()) void windowsMonitoring.load();
             if (!visible) return;
             // A prewarmed WebView survives closing. Do not present an old result
             // as a new action's state when the user returns to the panel.
@@ -237,7 +229,6 @@ onMounted(() => {
   // and capability independently so a missed event cannot leave stale panel state.
   if (OperatingSystemService.isWindows()) {
     void residentSettings.load();
-    void windowsMonitoring.load();
   }
   if (memoryReleaseSupported) {
     void MemoryReleaseService.onPreferences(value => memorySettings.accept(value))
@@ -370,7 +361,6 @@ onBeforeUnmount(() => {
           :active="panelVisible"
           :temperature-enabled="temperatureEnabled"
           :temperature-supported="temperatureSupported"
-          @configure-temperature="navigate('displaySettings')"
         />
         <VeilApplicationResourceList
           class="monitor-processes"

@@ -1217,12 +1217,9 @@ transport failures remain errors rather than triggering a different sensor.
 These private
 interfaces require per-chip and OS validation; available readings do not establish
 support for every Mac. Linux recognizes coretemp package/core sensors and k10temp
-Tdie, excluding Tctl offsets and anonymous thermal zones. Windows uses the optional
-privileged collection service for single-package x64 Intel DTS and AMD Zen
-families 17h, 19h, and 1Ah. AMD reads the fixed SMN temperature register through
-the signed PawnIO module, applies range and documented Tctl offsets, and labels
-the result Tdie. PCI configuration access uses a shared, bounded native mutex.
-Public ACPI zone readings are intentionally unsupported rather than mislabeled. Unsupported
+Tdie, excluding Tctl offsets and anonymous thermal zones. Windows CPU temperature
+is unsupported because it requires a privileged sensor driver. Public ACPI zone
+readings are intentionally unsupported rather than mislabeled. Unsupported
 devices omit the entire temperature section. Native live indicators show an em
 dash for failed or stale values. Detail panels may retain a diagnostic observation
 for up to thirty seconds with its original timestamp and an explicit update state.

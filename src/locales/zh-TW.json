@@ -2610,15 +2610,7 @@
     "websiteAction": "官方網站",
     "repositoryAction": "GitHub",
     "licenseAction": "GPL-3.0 授權條款",
-    "versionValue": "版本 {version}",
-    "explorerIntegration": {
-      "title": "資料夾右鍵選單",
-      "description": "在資料夾右鍵選單中顯示「使用 Veil 分析空間」",
-      "command": "使用 Veil 分析空間",
-      "failed": "無法更新右鍵選單，請查看應用程式記錄後重試",
-      "retry": "重試",
-      "queued": "將在目前操作完成後分析此資料夾"
-    }
+    "versionValue": "版本 {version}"
   },
   "updates": {
     "noticeAvailable": "有新版本",
@@ -4425,67 +4417,11 @@
     "label": "CPU 溫度",
     "coreAverageHint": "{count} 個可讀取 CPU 核心感測器的平均溫度",
     "packageHint": "CPU 封裝溫度；取 {count} 個感測器的最高值",
-    "amdZenHint": "AMD CPU 晶片溫度（Tdie），已扣除適用型號的 Tctl 溫度偏移",
     "coreMaximumHint": "{count} 個 CPU 核心感測器的最高溫度",
     "diodeHint": "CPU 二極體溫度",
     "proximityHint": "CPU 鄰近感測器測得的溫度，與核心和封裝溫度不同",
     "unsupportedHint": "Veil 無法在此裝置讀取已確認的 CPU 溫度感測器",
     "trend": "最近一分鐘 CPU 溫度，單位攝氏度"
-  },
-  "windowsMonitoring": {
-    "title": "CPU 溫度",
-    "manage": "管理",
-    "install": "安裝並啟用",
-    "enable": "啟用",
-    "repair": "修復溫度採集",
-    "remove": "移除採集服務",
-    "installHint": "安裝需要管理員授權",
-    "removeHint": "移除後將停止記錄溫度，預設保留 PawnIO 驅動程式",
-    "states": {
-      "unavailable": "採集服務異常",
-      "incompatible": "採集服務需更新",
-      "unsupportedHardware": "裝置暫不支援",
-      "notEnabled": "溫度採集未啟用",
-      "notInstalled": "採集服務未安裝",
-      "ready": "採集服務就緒"
-    },
-    "outcomes": {
-      "unsupportedHardware": "硬體不支援，未安裝任何元件",
-      "busy": "另一個安裝操作正在進行",
-      "verificationFailed": "元件驗證失敗，未執行未通過驗證的元件",
-      "installationFailed": "安裝未完成，請重新整理狀態後再試",
-      "serviceUnavailable": "服務無法使用，請嘗試修復",
-      "restartRequired": "請重新啟動 Windows 以完成驅動程式變更",
-      "driverRemovalFailed": "PawnIO 驅動程式未完全移除，請關閉其他監控軟體後重試",
-      "removalFailed": "移除未完成，請重新整理狀態後重試",
-      "certificateUntrusted": "元件憑證鏈不受信任，操作已停止"
-    },
-    "collectionOff": "溫度採集尚未啟用",
-    "goToSettings": "前往設定",
-    "supportHint": "支援相容 x64 電腦的 Intel CPU 封裝溫度和 AMD CPU 晶片溫度",
-    "collectionHint": "Veil 執行時持續記錄溫度曲線",
-    "displayHint": "隱藏溫度顯示後，仍會繼續記錄溫度曲線",
-    "more": "更多",
-    "installBody": "安裝 Veil 採集服務，即可查看 CPU 溫度和溫度曲線",
-    "enableHint": "啟用後，即可查看 CPU 溫度和溫度曲線",
-    "supportSummary": "支援部分 Intel 和 AMD 電腦",
-    "repairHint": "溫度採集暫時無法使用，請嘗試修復採集服務",
-    "unsupportedHint": "此裝置暫不支援 CPU 溫度採集",
-    "repairDescription": "重新安裝採集服務，並檢查驅動程式",
-    "driverHint": "如缺少 {driver} 驅動程式，將一併安裝，用於讀取 CPU 溫度",
-    "pawnIoWebsite": "開啟 PawnIO 官網",
-    "linkFailed": "無法開啟瀏覽器，請稍後重試",
-    "removeDriver": "同時移除 PawnIO 驅動程式",
-    "removeDriverHint": "其他監控軟體可能也在使用此驅動程式，移除後可能無法讀取感測器",
-    "dependency": {
-      "missing": "尚未安裝 PawnIO，安裝收集服務時會一併安裝",
-      "incompatible": "已安裝的 PawnIO 版本不相容，安裝時會更新",
-      "certificateUntrusted": "已安裝 PawnIO，但其憑證鏈不受信任",
-      "verificationFailed": "已安裝 PawnIO，但其簽章未通過驗證",
-      "unavailable": "無法檢查已安裝的 PawnIO 相依元件"
-    },
-    "errorCode": "錯誤碼：",
-    "certificateHint": "請檢查系統日期、Windows 更新，以及「關閉自動根憑證更新」原則（DisableRootAutoUpdate）。若電腦由組織管理，請聯絡管理員"
   },
   "thirdPartyLicenses": {
     "title": "第三方授權條款",
@@ -4494,18 +4430,7 @@
     "documentTitle": "{component} {version} · {document}",
     "documentDetails": "版本 {version} · {license}",
     "back": "返回元件清單",
-    "components": {
-      "pawnioModules": {
-        "name": "PawnIO Modules",
-        "license": "LGPL 2.1",
-        "description": "提供 Intel MSR 與 AMD Zen 模組，用於 Windows CPU 溫度擷取"
-      },
-      "pawnioInstaller": {
-        "name": "PawnIO 安裝程式",
-        "license": "專有軟體",
-        "description": "安裝溫度擷取所需的 PawnIO 驅動程式"
-      }
-    },
+    "components": {},
     "author": "作者：{author}"
   },
   "diskHealth": {

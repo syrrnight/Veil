@@ -28,7 +28,6 @@ export type GpuDisplaySelection = { mode: 'automatic' } | { mode: 'selected'; ad
 
 export interface ResidentPreferences {
   schemaVersion: 42;
-  windowsCpuTemperatureEnabled: boolean;
   revision: number;
   enabled: boolean;
   showIcon: boolean;

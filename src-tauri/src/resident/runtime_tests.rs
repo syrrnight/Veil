@@ -91,29 +91,22 @@ fn battery_preparation_requires_enabled_resident_even_with_cpu_temperature_conse
     assert!(demands[1..].iter().all(|demand| !demand.prepare_battery));
     let mut preferences = state.preferences.lock().unwrap();
     preferences.enabled = false;
-    preferences.windows_cpu_temperature_enabled = true;
     drop(preferences);
     let disabled = state.demands(false);
     assert!(!disabled[0].battery && !disabled[0].prepare_battery);
-    #[cfg(windows)]
-    assert!(disabled[0].active && disabled[0].temperature);
+    assert!(!disabled[0].temperature);
 }
 
 #[test]
 fn temperature_history_demand_survives_hiding_and_switching_panels() {
     let state = test_state();
-    state
-        .preferences
-        .lock()
-        .unwrap()
-        .windows_cpu_temperature_enabled = true;
     for panel_open in [false, true] {
         state.panel_open.store(panel_open, Ordering::Relaxed);
         for selected in MetricId::ALL {
             *state.panel_page.lock().unwrap() = selected.into();
             let cpu = state.demands(false)[0].clone();
             assert!(cpu.active);
-            assert_eq!(cpu.temperature, cfg!(any(windows, target_os = "macos")));
+            assert_eq!(cpu.temperature, cfg!(target_os = "macos"));
             assert_eq!(cpu.detailed, panel_open && selected == MetricId::Cpu);
         }
     }
@@ -270,11 +263,6 @@ fn stalled_preference_update_does_not_block_sampling_demand() {
 #[test]
 fn process_detail_visibility_never_changes_overview_cadence() {
     let state = test_state();
-    state
-        .preferences
-        .lock()
-        .unwrap()
-        .windows_cpu_temperature_enabled = true;
     for selected in MetricId::ALL {
         *state.panel_page.lock().unwrap() = selected.into();
         for (metric, demand) in MetricId::ALL.into_iter().zip(state.demands(false)) {
@@ -284,7 +272,7 @@ fn process_detail_visibility_never_changes_overview_cadence() {
             );
             assert_eq!(
                 demand.temperature,
-                (metric == MetricId::Cpu && cfg!(any(windows, target_os = "macos")))
+                (metric == MetricId::Cpu && cfg!(target_os = "macos"))
                     || (metric == MetricId::Gpu && cfg!(any(target_os = "macos", windows)))
                     || (metric == MetricId::Disk
                         && selected == MetricId::Disk
@@ -312,7 +300,7 @@ fn process_detail_visibility_never_changes_overview_cadence() {
         assert!(!demand.detailed);
         assert_eq!(
             demand.temperature,
-            (metric == MetricId::Cpu && cfg!(any(windows, target_os = "macos")))
+                (metric == MetricId::Cpu && cfg!(target_os = "macos"))
                 || (metric == MetricId::Gpu && cfg!(any(target_os = "macos", windows)))
         );
     }
@@ -335,14 +323,14 @@ fn process_detail_visibility_never_changes_overview_cadence() {
     );
     for (metric, demand) in MetricId::ALL.into_iter().zip(state.demands(false)) {
         assert_eq!(demand.active, cfg!(windows) && metric == MetricId::Cpu);
-        assert_eq!(demand.temperature, cfg!(windows) && metric == MetricId::Cpu);
+        assert!(!demand.temperature || metric != MetricId::Cpu);
         assert!(!demand.detailed);
     }
 }
 
 #[cfg(windows)]
 #[test]
-fn windows_temperature_requires_opt_in_for_panels_and_resident_display() {
+fn windows_temperature_stays_unsupported_without_the_privileged_sensor_helper() {
     let state = test_state();
     state
         .preferences
@@ -362,6 +350,7 @@ fn windows_temperature_requires_opt_in_for_panels_and_resident_display() {
         .lock()
         .unwrap()
         .windows_cpu_temperature_enabled = true;
+    state.preferences.lock().unwrap().windows_cpu_temperature_enabled = true;
     state.panel_open.store(false, Ordering::Relaxed);
     state.preferences.lock().unwrap().enabled = false;
     state
@@ -372,13 +361,8 @@ fn windows_temperature_requires_opt_in_for_panels_and_resident_display() {
         .iter_mut()
         .for_each(|row| row.enabled = false);
     let cpu = state.demands(false)[0].clone();
-    assert!(cpu.active && cpu.temperature);
+    assert!(!cpu.temperature);
     assert!(!cpu.detailed);
-    state
-        .preferences
-        .lock()
-        .unwrap()
-        .windows_cpu_temperature_enabled = false;
     assert!(!state.demands(false)[0].temperature);
 }
 

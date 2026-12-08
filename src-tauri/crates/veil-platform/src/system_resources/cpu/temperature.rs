@@ -6,8 +6,6 @@ use serde::Serialize;
 mod linux;
 #[cfg(target_os = "macos")]
 mod macos;
-#[cfg(windows)]
-mod windows;
 
 pub const TEMPERATURE_INTERVAL_MS: u64 = 4_000;
 pub const TEMPERATURE_FRESHNESS_MS: u64 = 10_000;
@@ -28,8 +26,6 @@ pub enum CpuTemperatureSource {
     AppleSmc,
     AppleHid,
     LinuxHwmon,
-    IntelDtsPawnIo,
-    AmdZenPawnIo,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -44,8 +40,6 @@ pub struct CpuTemperature {
 }
 
 pub struct CpuTemperatureReader {
-    #[cfg(windows)]
-    reader: windows::Reader,
     #[cfg(target_os = "macos")]
     reader: macos::Reader,
     #[cfg(target_os = "linux")]
@@ -63,12 +57,7 @@ impl CpuTemperatureReader {
                 reader: linux::Reader::new()?,
             })
         }
-        #[cfg(windows)]
-        {
-            let _ = model;
-            windows::Reader::new().map(|reader| Self { reader })
-        }
-        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+        #[cfg(not(any(target_os = "macos", target_os = "linux")))]
         {
             let _ = model;
             Err(unsupported())
@@ -76,9 +65,9 @@ impl CpuTemperatureReader {
     }
 
     pub fn read(&mut self) -> PlatformResult<CpuTemperature> {
-        #[cfg(any(windows, target_os = "macos", target_os = "linux"))]
+        #[cfg(any(target_os = "macos", target_os = "linux"))]
         return self.reader.read();
-        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+        #[cfg(not(any(target_os = "macos", target_os = "linux")))]
         Err(unsupported())
     }
 }

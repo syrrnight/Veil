@@ -19,9 +19,6 @@ const sourceRoots = [
   'src-tauri/crates/veil-core/examples',
   'src-tauri/crates/veil-platform/src',
   'src-tauri/crates/veil-platform/examples',
-  'src-tauri/crates/veil-privileged/src',
-  'src-tauri/crates/veil-privileged/examples',
-  'src-tauri/crates/veil-privileged-protocol/src',
 ];
 const allowedExtensions = new Set(['.rs', '.ts', '.vue']);
 const hanCharacter = /\p{Script=Han}/u;

@@ -2610,15 +2610,7 @@
     "websiteAction": "Site officiel",
     "repositoryAction": "GitHub",
     "licenseAction": "Licence GPL-3.0",
-    "versionValue": "Version {version}",
-    "explorerIntegration": {
-      "title": "Menu contextuel des dossiers",
-      "description": "Afficher « Analyser l’espace avec Veil » dans le menu contextuel des dossiers",
-      "command": "Analyser l’espace avec Veil",
-      "failed": "Impossible de mettre à jour le menu contextuel. Consultez le journal de l’application et réessayez",
-      "retry": "Réessayer",
-      "queued": "Le dossier sera analysé à la fin de l’opération en cours"
-    }
+    "versionValue": "Version {version}"
   },
   "updates": {
     "noticeAvailable": "Mise à jour disponible",
@@ -4425,67 +4417,11 @@
     "label": "Température du processeur",
     "coreAverageHint": "Température moyenne des cœurs CPU · Capteurs lisibles : {count}",
     "packageHint": "Température du package CPU · Valeur maximale · Capteurs : {count}",
-    "amdZenHint": "Température de la puce du processeur AMD (Tdie), avec suppression des décalages Tctl spécifiques au modèle",
     "coreMaximumHint": "Température maximale des cœurs CPU · Capteurs : {count}",
     "diodeHint": "Température de la diode du processeur",
     "proximityHint": "Température mesurée à proximité du CPU ; diffère des températures à cœur et de l’emballage",
     "unsupportedHint": "Veil ne peut pas lire un capteur de température CPU identifié sur cet appareil",
     "trend": "Température du processeur au cours de la dernière minute, en degrés Celsius"
-  },
-  "windowsMonitoring": {
-    "title": "Température du processeur",
-    "manage": "Gérer",
-    "install": "Installer et activer",
-    "enable": "Activer",
-    "repair": "Réparer la collecte de température",
-    "remove": "Supprimer le service de collecte",
-    "installHint": "L'installation nécessite l'approbation de l'administrateur",
-    "removeHint": "La suppression du service arrête l'enregistrement de la température. PawnIO est conservé par défaut",
-    "states": {
-      "unavailable": "Service de collecte indisponible",
-      "incompatible": "Le service de collecte doit être mis à jour",
-      "unsupportedHardware": "Appareil non pris en charge",
-      "notEnabled": "Collecte de température non activée",
-      "notInstalled": "Service de collecte non installé",
-      "ready": "Service de collecte prêt"
-    },
-    "outcomes": {
-      "unsupportedHardware": "Matériel non pris en charge ; aucun composant n'a été installé",
-      "busy": "Une autre installation est en cours",
-      "verificationFailed": "Échec de la vérification des composants. Les composants non vérifiés n’ont pas été exécutés",
-      "installationFailed": "L'installation n'est pas terminée. Actualisez le statut avant de réessayer",
-      "serviceUnavailable": "Le service est indisponible. Essayez de réparer",
-      "restartRequired": "Redémarrez Windows pour terminer les modifications du pilote",
-      "driverRemovalFailed": "PawnIO n'a pas été complètement supprimé. Fermez les autres applications de surveillance et réessayez",
-      "removalFailed": "La suppression n'est pas terminée. Actualisez le statut et réessayez",
-      "certificateUntrusted": "La chaîne de certificats du composant n’est pas approuvée. L’opération a été arrêtée"
-    },
-    "collectionOff": "La collecte de température est désactivée",
-    "goToSettings": "Ouvrir les réglages",
-    "supportHint": "Prend en charge les températures des packages Intel et des puces AMD sur les PC x64 compatibles",
-    "collectionHint": "La température est enregistrée pendant le fonctionnement de Veil",
-    "displayHint": "Masquer l'affichage de la température n'arrête pas l'enregistrement",
-    "more": "Plus",
-    "installBody": "Installez le service de collecte Veil pour afficher la température du processeur et sa tendance",
-    "enableHint": "Activer pour afficher la température du processeur et sa tendance",
-    "supportSummary": "Prend en charge certains PC Intel et AMD",
-    "repairHint": "La collecte de température n'est pas disponible. Réparer le service de collecte pour le restaurer",
-    "unsupportedHint": "La collecte de la température du processeur n'est pas prise en charge sur cet appareil",
-    "repairDescription": "Réinstallez le service de collecte et vérifiez le pilote",
-    "driverHint": "Si le pilote {driver} est manquant, il sera également installé pour lire la température du CPU",
-    "pawnIoWebsite": "Ouvrez le site Web PawnIO",
-    "linkFailed": "Impossible d'ouvrir le navigateur. Veuillez réessayer plus tard",
-    "removeDriver": "Supprimez également le pilote PawnIO",
-    "removeDriverHint": "D'autres applications de surveillance peuvent utiliser ce pilote et perdre l'accès au capteur s'il est supprimé",
-    "dependency": {
-      "missing": "PawnIO n’est pas installé ; il sera installé avec le service de collecte",
-      "incompatible": "La version installée de PawnIO est incompatible ; elle sera mise à jour pendant l’installation",
-      "certificateUntrusted": "PawnIO est installé, mais sa chaîne de certificats n’est pas approuvée",
-      "verificationFailed": "PawnIO est installé, mais sa signature n’a pas pu être vérifiée",
-      "unavailable": "La dépendance PawnIO installée n’a pas pu être contrôlée"
-    },
-    "errorCode": "Code d’erreur :",
-    "certificateHint": "Vérifiez la date du système, Windows Update et la stratégie « Désactiver la mise à jour automatique des certificats racines » (DisableRootAutoUpdate). Pour un ordinateur géré par une organisation, contactez votre administrateur"
   },
   "thirdPartyLicenses": {
     "title": "Licences tierces",
@@ -4494,18 +4430,7 @@
     "documentTitle": "{component} {version} · {document}",
     "documentDetails": "Version {version} · {license}",
     "back": "Retour aux composants",
-    "components": {
-      "pawnioModules": {
-        "name": "PawnIO Modules",
-        "license": "LGPL 2.1",
-        "description": "Modules Intel MSR et AMD Zen utilisés pour les lectures de température du processeur Windows"
-      },
-      "pawnioInstaller": {
-        "name": "Installateur de PawnIO",
-        "license": "Logiciel propriétaire",
-        "description": "Installe le pilote PawnIO nécessaire aux relevés de température"
-      }
-    },
+    "components": {},
     "author": "Auteur : {author}"
   },
   "diskHealth": {

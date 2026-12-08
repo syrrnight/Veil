@@ -6,6 +6,7 @@ export type DisplayPlatform = 'macos' | 'windows' | 'linux';
 
 /** Display availability never creates a sampling request. */
 export function supportsDisplayMetric(id: ResidentDisplayMetricId, platform: DisplayPlatform): boolean {
+  if (id === 'cpuTemperature' && platform === 'windows') return false;
   if (isCpuFrequencyDisplay(id)) return id === 'cpuFrequency' ? platform === 'windows' : platform === 'macos';
   if (id === 'systemPower' || id === 'cpuPower' || id === 'gpuPower') return platform === 'macos';
   return (

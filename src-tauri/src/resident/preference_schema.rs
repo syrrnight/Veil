@@ -384,7 +384,7 @@ impl ResidentPreferences {
     }
 
     fn temperature_display_authorized(&self) -> bool {
-        !cfg!(windows) || self.windows_cpu_temperature_enabled
+        !cfg!(windows)
     }
 
     pub fn shows_cpu_temperature(&self) -> bool {

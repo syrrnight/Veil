@@ -2610,15 +2610,7 @@
     "websiteAction": "Offizielle Website",
     "repositoryAction": "GitHub",
     "licenseAction": "GPL-3.0-Lizenz",
-    "versionValue": "Version {version}",
-    "explorerIntegration": {
-      "title": "Ordner-Kontextmenü",
-      "description": "„Speicher mit Veil analysieren“ im Ordner-Kontextmenü anzeigen",
-      "command": "Speicher mit Veil analysieren",
-      "failed": "Das Kontextmenü konnte nicht aktualisiert werden. Prüfen Sie das Anwendungsprotokoll und versuchen Sie es erneut",
-      "retry": "Erneut versuchen",
-      "queued": "Der Ordner wird nach Abschluss des aktuellen Vorgangs analysiert"
-    }
+    "versionValue": "Version {version}"
   },
   "updates": {
     "noticeAvailable": "Update verfügbar",
@@ -4425,67 +4417,11 @@
     "label": "CPU-Temperatur",
     "coreAverageHint": "Durchschnittliche CPU-Kerntemperatur · Lesbare Sensoren: {count}",
     "packageHint": "CPU-Pakettemperatur · Höchster Wert · Sensoren: {count}",
-    "amdZenHint": "AMD-CPU-Chip-Temperatur (Tdie), mit entfernten modellspezifischen Tctl-Offsets",
     "coreMaximumHint": "Höchste CPU-Kerntemperatur · Sensoren: {count}",
     "diodeHint": "CPU-Diodentemperatur",
     "proximityHint": "Temperatur gemessen in der Nähe der CPU; unterscheidet sich von Kern- und Verpackungstemperaturen",
     "unsupportedHint": "Veil kann einen identifizierten CPU-Temperatursensor auf diesem Gerät nicht lesen",
     "trend": "CPU-Temperatur in der letzten Minute, in Grad Celsius"
-  },
-  "windowsMonitoring": {
-    "title": "CPU-Temperatur",
-    "manage": "Verwalten",
-    "install": "Installieren und aktivieren",
-    "enable": "Aktivieren",
-    "repair": "Temperaturerfassung reparieren",
-    "remove": "Sammeldienst entfernen",
-    "installHint": "Die Installation erfordert die Genehmigung des Administrators",
-    "removeHint": "Durch das Entfernen des Dienstes wird die Temperaturaufzeichnung gestoppt. PawnIO wird standardmäßig beibehalten",
-    "states": {
-      "unavailable": "Abholservice nicht verfügbar",
-      "incompatible": "Der Inkassodienst muss aktualisiert werden",
-      "unsupportedHardware": "Gerät nicht unterstützt",
-      "notEnabled": "Temperaturerfassung nicht aktiviert",
-      "notInstalled": "Sammeldienst nicht installiert",
-      "ready": "Abholservice bereit"
-    },
-    "outcomes": {
-      "unsupportedHardware": "Nicht unterstützte Hardware; Es wurden keine Komponenten verbaut",
-      "busy": "Eine weitere Installation wird ausgeführt",
-      "verificationFailed": "Komponentenprüfung fehlgeschlagen. Nicht verifizierte Komponenten wurden nicht ausgeführt",
-      "installationFailed": "Die Installation wurde nicht abgeschlossen. Aktualisieren Sie den Status, bevor Sie es erneut versuchen",
-      "serviceUnavailable": "Der Dienst ist nicht verfügbar. Versuchen Sie es mit einer Reparatur",
-      "restartRequired": "Starten Sie Windows neu, um die Treiberänderungen abzuschließen",
-      "driverRemovalFailed": "PawnIO wurde nicht vollständig entfernt. Schließen Sie andere Überwachungs-Apps und versuchen Sie es erneut",
-      "removalFailed": "Die Entfernung wurde nicht abgeschlossen. Aktualisieren Sie den Status und versuchen Sie es erneut",
-      "certificateUntrusted": "Die Zertifikatkette der Komponente ist nicht vertrauenswürdig. Der Vorgang wurde gestoppt"
-    },
-    "collectionOff": "Die Temperaturerfassung ist ausgeschaltet",
-    "goToSettings": "Einstellungen öffnen",
-    "supportHint": "Unterstützt Intel-Paket- und AMD-Chiptemperaturen auf kompatiblen x64-PCs",
-    "collectionHint": "Die Temperatur wird aufgezeichnet, während Veil läuft",
-    "displayHint": "Das Ausblenden der Temperaturanzeige stoppt die Aufzeichnung nicht",
-    "more": "Mehr",
-    "installBody": "Installieren Sie den Veil-Erfassungsdienst, um die CPU-Temperatur und ihren Trend anzuzeigen",
-    "enableHint": "Aktivieren Sie diese Option, um die CPU-Temperatur und ihren Trend anzuzeigen",
-    "supportSummary": "Unterstützt einige Intel- und AMD-PCs",
-    "repairHint": "Die Temperaturerfassung ist nicht verfügbar. Reparieren Sie den Sammeldienst, um ihn wiederherzustellen",
-    "unsupportedHint": "Die Erfassung der CPU-Temperatur wird auf diesem Gerät nicht unterstützt",
-    "repairDescription": "Installieren Sie den Sammeldienst neu und überprüfen Sie den Treiber",
-    "driverHint": "Wenn der Treiber {driver} fehlt, wird er auch installiert, um die CPU-Temperatur zu lesen",
-    "pawnIoWebsite": "Öffnen Sie die PawnIO-Website",
-    "linkFailed": "Der Browser konnte nicht geöffnet werden. Bitte versuchen Sie es später noch einmal",
-    "removeDriver": "Entfernen Sie auch den PawnIO-Treiber",
-    "removeDriverHint": "Andere Überwachungs-Apps verwenden möglicherweise diesen Treiber und verlieren den Sensorzugriff, wenn er entfernt wird",
-    "dependency": {
-      "missing": "PawnIO ist nicht installiert und wird mit dem Erfassungsdienst installiert",
-      "incompatible": "Die installierte PawnIO-Version ist inkompatibel und wird bei der Installation aktualisiert",
-      "certificateUntrusted": "PawnIO ist installiert, seine Zertifikatkette ist jedoch nicht vertrauenswürdig",
-      "verificationFailed": "PawnIO ist installiert, seine Signatur konnte jedoch nicht überprüft werden",
-      "unavailable": "Die installierte PawnIO-Abhängigkeit konnte nicht geprüft werden"
-    },
-    "errorCode": "Fehlercode:",
-    "certificateHint": "Prüfen Sie Systemdatum, Windows Update und die Richtlinie „Automatisches Update von Stammzertifikaten deaktivieren“ (DisableRootAutoUpdate). Wenden Sie sich bei einem verwalteten PC an Ihre Administration"
   },
   "thirdPartyLicenses": {
     "title": "Lizenzen von Drittanbietern",
@@ -4494,18 +4430,7 @@
     "documentTitle": "{component} {version} · {document}",
     "documentDetails": "Version {version} · {license}",
     "back": "Zurück zu den Komponenten",
-    "components": {
-      "pawnioModules": {
-        "name": "PawnIO Modules",
-        "license": "LGPL 2.1",
-        "description": "Intel MSR- und AMD Zen-Module werden für Windows-CPU-Temperaturmessungen verwendet"
-      },
-      "pawnioInstaller": {
-        "name": "PawnIO-Installationsprogramm",
-        "license": "Proprietäre Software",
-        "description": "Installiert den PawnIO-Treiber, der für Temperaturmessungen benötigt wird"
-      }
-    },
+    "components": {},
     "author": "Autor: {author}"
   },
   "diskHealth": {

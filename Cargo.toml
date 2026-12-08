@@ -4,14 +4,12 @@ members = [
   "src-tauri/crates/veil-core",
   "src-tauri/crates/veil-cli",
   "src-tauri/crates/veil-platform",
-  "src-tauri/crates/veil-privileged-protocol",
-  "src-tauri/crates/veil-privileged",
   "src-tauri/xtask",
 ]
 resolver = "2"
 
 [workspace.package]
-version = "3.0.0"
+version = "1.0.0"
 edition = "2021"
 rust-version = "1.99.0"
 authors = ["night"]

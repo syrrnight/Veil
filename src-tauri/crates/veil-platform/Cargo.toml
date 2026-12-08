@@ -44,8 +44,6 @@ walkdir = "2.5.0"
 
 [target.'cfg(windows)'.dependencies]
 tempfile = "3.27.0"
-veil-privileged = { path = "../veil-privileged" }
-veil-privileged-protocol = { path = "../veil-privileged-protocol" }
 base64 = "0.23.1"
 getrandom = "0.4.3"
 png = "0.18.1"

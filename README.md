@@ -24,7 +24,7 @@ The network panel can ask Cloudflare at https://www.cloudflare.com/cdn-cgi/trace
 Veil checks for signed update manifests and release assets on GitHub Releases:
 https://github.com/syrrnight/Veil/releases
 
-The Tauri updater key is stored in the `TAURI_SIGNING_PRIVATE_KEY` GitHub Actions secret. Keep the local `.veil-updater.key` backup private; losing it prevents future updates from matching this app's public key. Windows releases also require `VEIL_PRIVILEGED_SIGN_COMMAND` and `VEIL_EXPLORER_SIGN_COMMAND` secrets to invoke trusted Authenticode signers for privileged components. The release workflow skips Windows assets until both are configured rather than publishing untrusted system integrations.
+The Tauri updater key is stored in the `TAURI_SIGNING_PRIVATE_KEY` GitHub Actions secret. Keep the local `.veil-updater.key` backup private; losing it prevents future updates from matching this app's public key. Windows installers are distributed without Authenticode signing. Windows CPU temperature sensor installation and Explorer context-menu integration are not included. Tauri updater metadata remains signed independently so the app can verify update downloads.
 
 ## Development
 

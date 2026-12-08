@@ -2610,15 +2610,7 @@
     "websiteAction": "공식 웹사이트",
     "repositoryAction": "GitHub",
     "licenseAction": "GPL-3.0 라이선스",
-    "versionValue": "버전 {version}",
-    "explorerIntegration": {
-      "title": "폴더 오른쪽 클릭 메뉴",
-      "description": "폴더 메뉴에 “Veil로 공간 분석”을 표시합니다",
-      "command": "Veil로 공간 분석",
-      "failed": "메뉴를 업데이트하지 못했습니다. 앱 로그를 확인한 후 다시 시도하세요",
-      "retry": "다시 시도",
-      "queued": "현재 작업이 끝나면 폴더를 분석합니다"
-    }
+    "versionValue": "버전 {version}"
   },
   "updates": {
     "noticeAvailable": "업데이트 가능",
@@ -4425,67 +4417,11 @@
     "label": "CPU 온도",
     "coreAverageHint": "읽을 수 있는 CPU 코어 센서 {count}개의 평균 온도",
     "packageHint": "CPU 패키지 온도: 센서 {count}개의 최댓값",
-    "amdZenHint": "AMD CPU 다이 온도(Tdie). 해당 모델의 Tctl 온도 오프셋을 제거한 값",
     "coreMaximumHint": "CPU 코어 센서 {count}개의 최고 온도",
     "diodeHint": "CPU 다이오드 온도",
     "proximityHint": "CPU 근처 센서에서 측정한 온도이며 코어 및 패키지 온도와 다릅니다",
     "unsupportedHint": "Veil가 이 기기에서 확인된 CPU 온도 센서를 읽을 수 없습니다",
     "trend": "최근 1분간 CPU 온도(섭씨)"
-  },
-  "windowsMonitoring": {
-    "title": "CPU 온도",
-    "manage": "관리",
-    "install": "설치 및 활성화",
-    "enable": "활성화",
-    "repair": "온도 수집 복구",
-    "remove": "수집 서비스 제거",
-    "installHint": "설치하려면 관리자 승인이 필요합니다",
-    "removeHint": "서비스를 제거하면 온도 기록이 중단됩니다. 기본적으로 PawnIO는 유지됩니다",
-    "states": {
-      "unavailable": "수집 서비스 오류",
-      "incompatible": "수집 서비스 업데이트 필요",
-      "unsupportedHardware": "지원되지 않는 기기",
-      "notEnabled": "온도 수집 비활성화",
-      "notInstalled": "수집 서비스 미설치",
-      "ready": "수집 서비스 준비됨"
-    },
-    "outcomes": {
-      "unsupportedHardware": "지원되지 않는 하드웨어입니다. 구성 요소를 설치하지 않았습니다",
-      "busy": "다른 설치 작업이 진행 중입니다",
-      "verificationFailed": "구성 요소 검증에 실패했습니다. 검증되지 않은 구성 요소는 실행하지 않았습니다",
-      "installationFailed": "설치가 완료되지 않았습니다. 상태를 새로 고친 후 다시 시도해 주세요",
-      "serviceUnavailable": "서비스를 사용할 수 없습니다. 복구해 주세요",
-      "restartRequired": "드라이버 변경을 완료하려면 Windows를 다시 시작하세요",
-      "driverRemovalFailed": "PawnIO가 완전히 제거되지 않았습니다. 다른 모니터링 앱을 닫고 다시 시도하세요",
-      "removalFailed": "제거가 완료되지 않았습니다. 상태를 새로 고친 후 다시 시도하세요",
-      "certificateUntrusted": "구성 요소의 인증서 체인을 신뢰할 수 없어 작업을 중단했습니다"
-    },
-    "collectionOff": "온도 수집이 꺼져 있습니다",
-    "goToSettings": "설정으로 이동",
-    "supportHint": "호환되는 x64 PC에서 Intel CPU 패키지 온도와 AMD CPU 다이 온도를 지원합니다",
-    "collectionHint": "Veil 실행 중에는 온도 추이를 계속 기록합니다",
-    "displayHint": "온도 표시를 숨겨도 기록은 계속됩니다",
-    "more": "더 보기",
-    "installBody": "Veil 수집 서비스를 설치하면 CPU 온도와 추이를 볼 수 있습니다",
-    "enableHint": "활성화하면 CPU 온도와 추이를 볼 수 있습니다",
-    "supportSummary": "일부 Intel 및 AMD PC 지원",
-    "repairHint": "온도를 수집할 수 없습니다. 수집 서비스를 복구하세요",
-    "unsupportedHint": "이 기기는 CPU 온도 수집을 지원하지 않습니다",
-    "repairDescription": "수집 서비스를 다시 설치하고 드라이버 확인",
-    "driverHint": "{driver} 드라이버가 없으면 CPU 온도를 읽기 위해 함께 설치합니다",
-    "pawnIoWebsite": "PawnIO 공식 웹사이트 열기",
-    "linkFailed": "브라우저를 열 수 없습니다. 나중에 다시 시도하세요",
-    "removeDriver": "PawnIO 드라이버도 제거",
-    "removeDriverHint": "다른 모니터링 앱도 이 드라이버를 사용할 수 있으며, 제거하면 센서를 읽지 못할 수 있습니다",
-    "dependency": {
-      "missing": "PawnIO가 설치되어 있지 않습니다. 수집 서비스와 함께 설치됩니다",
-      "incompatible": "설치된 PawnIO 버전이 호환되지 않아 설치 중 업데이트됩니다",
-      "certificateUntrusted": "PawnIO가 설치되어 있지만 인증서 체인을 신뢰할 수 없습니다",
-      "verificationFailed": "PawnIO가 설치되어 있지만 서명을 확인할 수 없습니다",
-      "unavailable": "설치된 PawnIO 종속성을 확인할 수 없습니다"
-    },
-    "errorCode": "오류 코드:",
-    "certificateHint": "시스템 날짜, Windows 업데이트, “자동 루트 인증서 업데이트 사용 안 함” 정책(DisableRootAutoUpdate)을 확인하세요. 조직에서 관리하는 PC는 관리자에게 문의하세요"
   },
   "thirdPartyLicenses": {
     "title": "타사 라이선스",
@@ -4494,18 +4430,7 @@
     "documentTitle": "{component} {version} · {document}",
     "documentDetails": "버전 {version} · {license}",
     "back": "구성 요소 목록으로 돌아가기",
-    "components": {
-      "pawnioModules": {
-        "name": "PawnIO Modules",
-        "license": "LGPL 2.1",
-        "description": "Windows CPU 온도 측정에 사용하는 Intel MSR 및 AMD Zen 모듈"
-      },
-      "pawnioInstaller": {
-        "name": "PawnIO 설치 프로그램",
-        "license": "독점 소프트웨어",
-        "description": "온도 측정에 필요한 PawnIO 드라이버를 설치합니다"
-      }
-    },
+    "components": {},
     "author": "작성자: {author}"
   },
   "diskHealth": {

@@ -15,7 +15,6 @@ import VeilDialogContent from '@/components/custom/veil-dialog-content.vue';
 import VeilDialogHeader from '@/components/custom/veil-dialog-header.vue';
 import VeilDialogFooter from '@/components/custom/veil-dialog-footer.vue';
 import VeilConfirmDialog from '@/components/custom/veil-confirm-dialog.vue';
-import VeilWindowsTemperatureSetup from './veil-windows-temperature-setup.vue';
 import { Select, SelectContent, SelectItem } from '@/components/ui/select';
 import { SelectTrigger } from 'reka-ui';
 import VeilResidentSettingsTabs from './veil-resident-settings-tabs.vue';
@@ -35,7 +34,6 @@ import type { NetworkInterface, ResourceVolume } from '@/lib/models/system-resou
 import type { ResidentPreferences, ResidentReading, ResidentDisplayMetricId } from '@/lib/models/resident/resident';
 import { ResidentDisplayCatalogService } from '@/lib/services/resident/resident-display-catalog-service';
 import { useResidentSettingsStore } from '@/stores/resident-settings-store';
-import { useWindowsMonitoringStore } from '@/stores/windows-monitoring-store';
 import { displayMetricStatusKey, supportsDisplayMetric } from '@/lib/utils/system-resources/display-metric-status';
 import { currentGpuTemperature } from '@/lib/utils/system-resources/gpu-temperature';
 
@@ -44,12 +42,6 @@ const props = withDefaults(defineProps<{ isMacOs: boolean; isLinux?: boolean }>(
 });
 const { t } = useI18n({ useScope: 'global' });
 const settings = useResidentSettingsStore();
-const monitoring = useWindowsMonitoringStore();
-const cpuTemperatureStatusLabel = computed(() => {
-  const key = monitoring.statusLabel(settings.preferences?.windowsCpuTemperatureEnabled ?? false);
-  return key === 'windowsMonitoring.states.unsupportedHardware' ? 'systemStatus.unsupported' : key;
-});
-const temperatureSelectionPending = ref(false);
 const interfaces = ref<NetworkInterface[]>([]);
 const volumes = ref<ResourceVolume[]>([]);
 const gpuAdapters = ref<{ id: string; name: string }[]>([]);
@@ -90,7 +82,6 @@ const catalogueReading = ref<ResidentReading | null>(null);
 const platform = computed(() => (props.isMacOs ? 'macos' : props.isLinux ? 'linux' : 'windows'));
 const windows = computed(() => platform.value === 'windows');
 function statusKey(row: ResidentPreferences['metrics'][number]) {
-  if (row.id === 'cpuTemperature' && platform.value === 'windows') return cpuTemperatureStatusLabel.value;
   return displayMetricStatusKey(
     row.id,
     row.enabled,
@@ -154,11 +145,6 @@ const visibleRows = computed(() =>
         row.enabled || catalogueReading.value?.cpuIdentity?.frequencyClasses.includes(CPU_FREQUENCY_CLASSES[row.id])
       );
     })
-    .map(row =>
-      row.id === 'cpuTemperature' && !props.isMacOs && !props.isLinux && !settings.draft?.windowsCpuTemperatureEnabled
-        ? { ...row, enabled: false }
-        : row
-    )
 );
 // Older preferences may have every item cleared. Mirror the native Logo
 // fallback without writing on load, and retain it when the next metric is added.
@@ -193,8 +179,6 @@ function resetSectionInteractions() {
   cancelDrag();
   expandedSelection.value = null;
 }
-const temperatureSetupOpen = ref(false);
-const selectTemperatureAfterSetup = ref(false);
 const activeColor = ref<ColorMetricId | null>(null);
 function hasColorRule(id: ResidentDisplayMetricId): id is ColorMetricId {
   return id !== 'network' && !isCpuFrequencyDisplay(id);
@@ -228,7 +212,6 @@ watch(settingsOpen, open => {
     // The detail panel can change the shared GPU choice in another WebView.
     void settings.load();
     void loadCatalogue();
-    if (!props.isMacOs && !props.isLinux) void monitoring.load();
   } else {
     resetOpen.value = false;
     // A dismissed editor must not leave a floating drag preview or a pending
@@ -296,22 +279,7 @@ function accept(value: ResidentReading) {
   fanReading.value = value.fanSpeed;
 }
 async function enable(id: ResidentDisplayMetricId, enabled: boolean) {
-  if (id === 'cpuTemperature' && !props.isMacOs && !props.isLinux && enabled) {
-    if (temperatureSelectionPending.value || monitoring.loading || monitoring.busy) return;
-    temperatureSelectionPending.value = true;
-    try {
-      await monitoring.load();
-      if (disposed || !settingsOpen.value || !displayEnabled.value) return;
-      if (monitoring.loading || monitoring.busy) return;
-      if (monitoring.observation?.state !== 'ready' || !settings.preferences?.windowsCpuTemperatureEnabled) {
-        selectTemperatureAfterSetup.value = true;
-        temperatureSetupOpen.value = true;
-        return;
-      }
-    } finally {
-      temperatureSelectionPending.value = false;
-    }
-  }
+  if (id === 'cpuTemperature' && platform.value === 'windows' && enabled) return;
   if (!enabled && selectionLocked(rows.value.some(row => row.id === id && row.enabled))) return;
   cancelDrag();
   void settings.change({
@@ -418,10 +386,7 @@ defineExpose({
                           :model-value="row.enabled"
                           :disabled="
                             selectionLocked(row.enabled) ||
-                            (row.id === 'cpuTemperature' &&
-                              !isMacOs &&
-                              !isLinux &&
-                              (temperatureSelectionPending || monitoring.loading || monitoring.busy))
+                            (row.id === 'cpuTemperature' && !isMacOs && !isLinux)
                           "
                           @update:model-value="enable(row.id, $event === true)"
                         />
@@ -478,25 +443,10 @@ defineExpose({
                         v-else-if="statusKey(row)"
                         role="status"
                         class="text-content-meta text-muted-foreground"
-                        :class="{
-                          'text-destructive-text':
-                            row.id === 'cpuTemperature' && !isMacOs && !isLinux && monitoring.needsAttention,
-                        }"
                         >{{ t(statusKey(row)!) }}</span
                       >
                     </div>
 
-                    <Button
-                      v-if="row.id === 'cpuTemperature' && !isMacOs && !isLinux"
-                      variant="ghost"
-                      size="sm"
-                      class="metric-action text-muted-foreground"
-                      @click="
-                        selectTemperatureAfterSetup = false;
-                        temperatureSetupOpen = true;
-                      "
-                      >{{ t('windowsMonitoring.manage') }}</Button
-                    >
                     <VeilFanDisplaySettings
                       v-if="row.id === 'fanSpeed' && settings.draft && supportsDisplayMetric(row.id, platform)"
                       :mode="settings.draft.fanDisplay"
@@ -688,12 +638,6 @@ defineExpose({
     :error="settings.error ? t('systemStatus.saveFailed') : undefined"
     @save="saveColor"
     @cancel="activeColor = null"
-  />
-  <VeilWindowsTemperatureSetup
-    v-if="!isMacOs && !isLinux"
-    :open="temperatureSetupOpen"
-    :select-display-item="selectTemperatureAfterSetup"
-    @update:open="temperatureSetupOpen = $event"
   />
 </template>
 <style scoped>

@@ -2610,15 +2610,7 @@
     "websiteAction": "Resmî Web Sitesi",
     "repositoryAction": "GitHub",
     "licenseAction": "GPL-3.0 Lisansı",
-    "versionValue": "Sürüm {version}",
-    "explorerIntegration": {
-      "title": "Klasör sağ tık menüsü",
-      "description": "Klasör menüsünde “Veil ile alanı analiz et” seçeneğini göster",
-      "command": "Veil ile alanı analiz et",
-      "failed": "Sağ tık menüsü güncellenemedi. Uygulama günlüğünü kontrol edip tekrar deneyin",
-      "retry": "Tekrar dene",
-      "queued": "Geçerli işlem tamamlandıktan sonra klasör analiz edilecek"
-    }
+    "versionValue": "Sürüm {version}"
   },
   "updates": {
     "noticeAvailable": "Güncelleme mevcut",
@@ -4425,67 +4417,11 @@
     "label": "CPU sıcaklığı",
     "coreAverageHint": "Okunabilen {count} CPU çekirdek sensörünün ortalama sıcaklığı",
     "packageHint": "CPU paket sıcaklığı; {count} sensörün en yüksek değeri",
-    "amdZenHint": "AMD CPU yonga sıcaklığı (Tdie); ilgili modellerin Tctl sıcaklık farkı çıkarılmıştır",
     "coreMaximumHint": "{count} CPU çekirdek sensörünün en yüksek sıcaklığı",
     "diodeHint": "CPU diyot sıcaklığı",
     "proximityHint": "CPU yakınındaki sensörün ölçtüğü sıcaklık; çekirdek ve paket sıcaklıklarından farklıdır",
     "unsupportedHint": "Veil bu cihazda doğrulanmış bir CPU sıcaklık sensörünü okuyamıyor",
     "trend": "Son bir dakikadaki CPU sıcaklığı, Santigrat derece"
-  },
-  "windowsMonitoring": {
-    "title": "CPU sıcaklığı",
-    "manage": "Yönet",
-    "install": "Yükle ve etkinleştir",
-    "enable": "Etkinleştir",
-    "repair": "Sıcaklık toplamayı onar",
-    "remove": "Toplama hizmetini kaldır",
-    "installHint": "Kurulum için yönetici onayı gerekir",
-    "removeHint": "Hizmeti kaldırmak sıcaklık kaydını durdurur. PawnIO varsayılan olarak korunur",
-    "states": {
-      "unavailable": "Toplama hizmeti kullanılamıyor",
-      "incompatible": "Toplama hizmeti güncellenmeli",
-      "unsupportedHardware": "Cihaz desteklenmiyor",
-      "notEnabled": "Sıcaklık toplama etkin değil",
-      "notInstalled": "Toplama hizmeti kurulu değil",
-      "ready": "Toplama hizmeti hazır"
-    },
-    "outcomes": {
-      "unsupportedHardware": "Donanım desteklenmiyor. Hiçbir bileşen yüklenmedi",
-      "busy": "Başka bir yükleme devam ediyor",
-      "verificationFailed": "Bileşen doğrulaması başarısız. Doğrulanmamış bileşenler çalıştırılmadı",
-      "installationFailed": "Yükleme tamamlanmadı. Tekrar denemeden önce durumu yenileyin",
-      "serviceUnavailable": "Hizmet kullanılamıyor. Onarmayı deneyin",
-      "restartRequired": "Sürücü değişikliklerini tamamlamak için Windows’u yeniden başlatın",
-      "driverRemovalFailed": "PawnIO tamamen kaldırılamadı. Diğer izleme uygulamalarını kapatıp tekrar deneyin",
-      "removalFailed": "Kaldırma tamamlanmadı. Durumu yenileyip tekrar deneyin",
-      "certificateUntrusted": "Bileşenin sertifika zincirine güvenilmiyor. İşlem durduruldu"
-    },
-    "collectionOff": "Sıcaklık ölçümü kapalı",
-    "goToSettings": "Ayarlara git",
-    "supportHint": "Uyumlu x64 bilgisayarlarda Intel paket ve AMD yonga sıcaklıklarını destekler",
-    "collectionHint": "Veil çalışırken sıcaklık kaydedilir",
-    "displayHint": "Sıcaklık göstergesini gizlemek kaydı durdurmaz",
-    "more": "Diğer",
-    "installBody": "CPU sıcaklığını ve grafiğini görmek için Veil toplama hizmetini yükleyin",
-    "enableHint": "CPU sıcaklığını ve grafiğini görmek için etkinleştirin",
-    "supportSummary": "Bazı Intel ve AMD bilgisayarları destekler",
-    "repairHint": "Sıcaklık toplama kullanılamıyor. Toplama hizmetini onarmayı deneyin",
-    "unsupportedHint": "Bu cihazda CPU sıcaklığı toplama desteklenmiyor",
-    "repairDescription": "Toplama hizmetini yeniden yükle ve sürücüyü kontrol et",
-    "driverHint": "{driver} sürücüsü yoksa CPU sıcaklığını okumak için birlikte yüklenir",
-    "pawnIoWebsite": "PawnIO resmi sitesini aç",
-    "linkFailed": "Tarayıcı açılamadı. Lütfen daha sonra tekrar deneyin",
-    "removeDriver": "PawnIO sürücüsünü de kaldır",
-    "removeDriverHint": "Diğer izleme uygulamaları bu sürücüyü kullanıyor olabilir ve kaldırıldığında sensörlere erişemeyebilir",
-    "dependency": {
-      "missing": "PawnIO yüklü değil; toplama hizmetiyle birlikte yüklenecek",
-      "incompatible": "Yüklü PawnIO sürümü uyumsuz; kurulum sırasında güncellenecek",
-      "certificateUntrusted": "PawnIO yüklü ancak sertifika zincirine güvenilmiyor",
-      "verificationFailed": "PawnIO yüklü ancak imzası doğrulanamadı",
-      "unavailable": "Yüklü PawnIO bağımlılığı denetlenemedi"
-    },
-    "errorCode": "Hata kodu:",
-    "certificateHint": "Sistem tarihini, Windows Update’i ve “Otomatik Kök Sertifika Güncelleştirmesini Kapat” ilkesini (DisableRootAutoUpdate) kontrol edin. Kuruluş tarafından yönetilen bir bilgisayarda yöneticinizle iletişime geçin"
   },
   "thirdPartyLicenses": {
     "title": "Üçüncü taraf lisansları",
@@ -4494,18 +4430,7 @@
     "documentTitle": "{component} {version} · {document}",
     "documentDetails": "Sürüm {version} · {license}",
     "back": "Bileşenlere dön",
-    "components": {
-      "pawnioModules": {
-        "name": "PawnIO Modules",
-        "license": "LGPL 2.1",
-        "description": "Windows CPU sıcaklık ölçümlerinde kullanılan Intel MSR ve AMD Zen modülleri"
-      },
-      "pawnioInstaller": {
-        "name": "PawnIO yükleyicisi",
-        "license": "Özel mülk yazılım",
-        "description": "Sıcaklık ölçümü için gereken PawnIO sürücüsünü yükler"
-      }
-    },
+    "components": {},
     "author": "Yazar: {author}"
   },
   "diskHealth": {

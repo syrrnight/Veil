@@ -4,7 +4,6 @@ import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 
 import VeilStatusDisplaySettings from '@/pages/settings/components/veil-status-display-settings.vue';
 import VeilAutostartSettings from '@/pages/settings/components/veil-autostart-settings.vue';
-import VeilExplorerIntegrationSettings from '@/pages/settings/components/veil-explorer-integration-settings.vue';
 import VeilPageShell from '@/components/custom/veil-page-shell.vue';
 import VeilStatusBadge from '@/components/custom/veil-status-badge.vue';
 import VeilIcon from '@/components/icons/veil-icon.vue';
@@ -84,7 +83,6 @@ watch(
 );
 const isMacOs = MacOsPermissionService.isMacOs();
 const isLinux = OperatingSystemService.isLinux();
-const isWindows = OperatingSystemService.isWindows();
 const permissionObservation = ref(MacOsPermissionService.defaultObservation());
 const languageLabel = computed(() => {
   const option = LANGUAGE_OPTIONS.find(candidate => candidate.id === form.language) ?? LANGUAGE_OPTIONS[0];
@@ -249,7 +247,6 @@ function updateTheme(value: unknown) {
         </Select>
       </VeilSettingsRow>
       <VeilAutostartSettings />
-      <VeilExplorerIntegrationSettings v-if="isWindows" />
       <VeilStatusDisplaySettings :is-mac-os="isMacOs" :is-linux="isLinux" :open-revision="displaySettingsRevision" />
     </VeilSettingsGroup>
 

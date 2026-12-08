@@ -52,17 +52,15 @@ describe('CPU detail observations', () => {
     reading.cpuTemperature = {
       status: 'ready',
       sampledAtMs: 70_000,
-      value: { celsius: 60, kind: 'package', source: 'intelDtsPawnIo', sensorCount: 1 },
+      value: { celsius: 60, kind: 'package', source: 'linuxHwmon', sensorCount: 1 },
     };
     reading.cpuTemperatureHistory = [{ sampledAtMs: 70_000, primary: 60, secondary: null }];
     const wrapper = render(reading, false);
     const card = wrapper.get('.temperature-details');
     expect(card.get('.temperature-disabled-heading').text()).toContain(enUS.cpuTemperature.label);
     expect(card.get('strong').text()).toBe('—');
-    expect(card.get('.temperature-chart').text()).toContain(enUS.windowsMonitoring.collectionOff);
+    expect(card.get('.temperature-chart').text()).toContain(enUS.systemStatus.stale);
     expect(card.findComponent(VeilIconTrend).exists()).toBe(false);
-    await card.get('button').trigger('click');
-    expect(wrapper.emitted('configureTemperature')).toHaveLength(1);
     await wrapper.setProps({ temperatureEnabled: true });
     expect(wrapper.get('.temperature-details').text()).toContain('60°C');
     expect(wrapper.find('.temperature-placeholder').exists()).toBe(false);
@@ -82,7 +80,6 @@ describe('CPU detail observations', () => {
     const reading = emptyReadings();
     const wrapper = render(reading, false, false);
     expect(wrapper.find('.temperature-details').exists()).toBe(false);
-    expect(wrapper.text()).not.toContain(enUS.windowsMonitoring.collectionOff);
     wrapper.unmount();
   });
 

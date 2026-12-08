@@ -42,8 +42,6 @@ import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import { useTrayPanelStore } from '@/stores/tray-panel-store';
 import type { ResidentReading } from '@/lib/models/resident/resident';
 import { preferencesFixture } from '@/tests/fixtures/resident';
-import { useResidentSettingsStore } from '@/stores/resident-settings-store';
-import { useWindowsMonitoringStore } from '@/stores/windows-monitoring-store';
 
 vi.mock('@/lib/services/resident/resident-service', () => ({
   ResidentService: {
@@ -171,30 +169,6 @@ describe('monitoring panel interactions', () => {
   afterEach(() => {
     wrappers.splice(0).forEach(wrapper => wrapper.unmount());
     vi.useRealTimers();
-  });
-
-  it('loads Windows temperature consent on the initial frame without a visibility event', async () => {
-    vi.mocked(OperatingSystemService.isWindows).mockReturnValue(true);
-    vi.mocked(ResidentService.onPanelVisibility).mockResolvedValueOnce(vi.fn());
-    const preferences = { ...preferencesFixture(), windowsCpuTemperatureEnabled: true };
-    vi.mocked(ResidentService.preferences).mockResolvedValue(preferences);
-    const { wrapper, pinia } = render();
-    await flushPromises();
-    expect(ResidentService.preferences).toHaveBeenCalledOnce();
-    expect(useResidentSettingsStore(pinia).preferences?.windowsCpuTemperatureEnabled).toBe(true);
-    expect(wrapper.text()).not.toContain('windowsMonitoring.collectionOff');
-  });
-
-  it('opens display configuration directly from the disabled temperature hint', async () => {
-    vi.mocked(OperatingSystemService.isWindows).mockReturnValue(true);
-    vi.mocked(ResidentService.preferences).mockResolvedValue(preferencesFixture());
-    vi.mocked(ResidentService.panelPage).mockResolvedValue('cpu');
-    const { wrapper, pinia } = render();
-    await flushPromises();
-    useWindowsMonitoringStore(pinia).observation = { state: 'ready', driverAvailable: true, serviceInstalled: true };
-    await flushPromises();
-    await wrapper.get('.temperature-placeholder button').trigger('click');
-    expect(ResidentService.openMain).toHaveBeenCalledWith('displaySettings');
   });
 
   it.each([enUS, zhCN, zhTW, jaJP, koKR, trTR, ptBR])(

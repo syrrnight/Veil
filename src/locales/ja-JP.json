@@ -2610,15 +2610,7 @@
     "websiteAction": "公式ウェブサイト",
     "repositoryAction": "GitHub",
     "licenseAction": "GPL-3.0 ライセンス",
-    "versionValue": "バージョン {version}",
-    "explorerIntegration": {
-      "title": "フォルダーの右クリックメニュー",
-      "description": "フォルダーの右クリックメニューに「Veil で使用容量を分析」を表示します",
-      "command": "Veil で使用容量を分析",
-      "failed": "右クリックメニューを更新できませんでした。アプリのログを確認して再試行してください",
-      "retry": "再試行",
-      "queued": "現在の操作が完了すると、このフォルダーを分析します"
-    }
+    "versionValue": "バージョン {version}"
   },
   "updates": {
     "noticeAvailable": "更新があります",
@@ -4425,67 +4417,11 @@
     "label": "CPU 温度",
     "coreAverageHint": "読み取り可能な CPU コアセンサー {count} 個の平均温度",
     "packageHint": "CPU パッケージ温度：{count} 個のセンサーの最高値",
-    "amdZenHint": "AMD CPU ダイ温度（Tdie）。対象モデルの Tctl 温度オフセットを補正済み",
     "coreMaximumHint": "CPU コアセンサー {count} 個の最高温度",
     "diodeHint": "CPU ダイオード温度",
     "proximityHint": "CPU 付近のセンサーで測定した温度です。コアやパッケージの温度とは異なります",
     "unsupportedHint": "Veil はこのデバイスで CPU 温度センサーを確認して読み取ることができません",
     "trend": "直近1分間の CPU 温度（摂氏）"
-  },
-  "windowsMonitoring": {
-    "title": "CPU 温度",
-    "manage": "管理",
-    "install": "インストールして有効化",
-    "enable": "有効化",
-    "repair": "温度取得を修復",
-    "remove": "取得サービスを削除",
-    "installHint": "インストールには管理者の承認が必要です",
-    "removeHint": "削除すると温度記録が停止します。既定では PawnIO を保持します",
-    "states": {
-      "unavailable": "取得サービス異常",
-      "incompatible": "取得サービス要更新",
-      "unsupportedHardware": "非対応の機器",
-      "notEnabled": "温度取得無効",
-      "notInstalled": "取得サービス未導入",
-      "ready": "取得サービス準備完了"
-    },
-    "outcomes": {
-      "unsupportedHardware": "未対応のハードウェアです。何もインストールしていません",
-      "busy": "別のインストールが進行中です",
-      "verificationFailed": "コンポーネントの検証に失敗しました。未検証のコンポーネントは実行していません",
-      "installationFailed": "インストール未完了です。状態を更新して再試行してください",
-      "serviceUnavailable": "サービスを利用できません。修復してください",
-      "restartRequired": "変更を完了するには Windows を再起動してください",
-      "driverRemovalFailed": "PawnIO の削除が未完了です。他の監視アプリを終了して再試行してください",
-      "removalFailed": "削除が未完了です。状態を更新して再試行してください",
-      "certificateUntrusted": "コンポーネントの証明書チェーンが信頼されていないため、操作を停止しました"
-    },
-    "collectionOff": "温度の収集は無効です",
-    "goToSettings": "設定を開く",
-    "supportHint": "対応 x64 PC の Intel CPU パッケージ温度と AMD CPU ダイ温度をサポートします",
-    "collectionHint": "Veil の実行中は温度の推移を記録します",
-    "displayHint": "温度表示を非表示にしても記録は続きます",
-    "more": "その他",
-    "installBody": "Veil 取得サービスで CPU 温度と推移を表示します",
-    "enableHint": "有効にすると CPU 温度と推移を確認できます",
-    "supportSummary": "一部の Intel・AMD PC に対応",
-    "repairHint": "温度を取得できません。取得サービスを修復してください",
-    "unsupportedHint": "このデバイスでは CPU 温度の取得に対応していません",
-    "repairDescription": "取得サービスを再インストールし、ドライバーを確認",
-    "driverHint": "{driver} ドライバーがなければ、温度取得用にインストールします",
-    "pawnIoWebsite": "PawnIO の公式サイトを開く",
-    "linkFailed": "ブラウザーを開けません。再試行してください",
-    "removeDriver": "PawnIO ドライバーも削除",
-    "removeDriverHint": "他の監視アプリのセンサー取得に影響する場合があります",
-    "dependency": {
-      "missing": "PawnIO は未インストールです。収集サービスと一緒にインストールされます",
-      "incompatible": "インストール済みの PawnIO は互換性がありません。インストール時に更新されます",
-      "certificateUntrusted": "PawnIO はインストール済みですが、証明書チェーンが信頼されていません",
-      "verificationFailed": "PawnIO はインストール済みですが、署名を検証できませんでした",
-      "unavailable": "インストール済みの PawnIO 依存関係を確認できませんでした"
-    },
-    "errorCode": "エラーコード：",
-    "certificateHint": "システムの日付、Windows Update、および「ルート証明書の自動更新を無効にする」ポリシー（DisableRootAutoUpdate）を確認してください。組織が管理する PC では管理者にお問い合わせください"
   },
   "thirdPartyLicenses": {
     "title": "サードパーティのライセンス",
@@ -4494,18 +4430,7 @@
     "documentTitle": "{component} {version} · {document}",
     "documentDetails": "バージョン {version} · {license}",
     "back": "コンポーネント一覧に戻る",
-    "components": {
-      "pawnioModules": {
-        "name": "PawnIO Modules",
-        "license": "LGPL 2.1",
-        "description": "Windows の CPU 温度取得に使用する Intel MSR と AMD Zen のモジュール"
-      },
-      "pawnioInstaller": {
-        "name": "PawnIO インストーラー",
-        "license": "プロプライエタリソフトウェア",
-        "description": "温度取得に必要な PawnIO ドライバーをインストールします"
-      }
-    },
+    "components": {},
     "author": "作者：{author}"
   },
   "diskHealth": {

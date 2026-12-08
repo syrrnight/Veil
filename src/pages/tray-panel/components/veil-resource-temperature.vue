@@ -49,9 +49,7 @@ const hint = computed(() =>
   value.value
     ? (props.reading.status === 'failed' ? `${statusText.value} · ` : '') +
       t(
-        value.value.source === 'amdZenPawnIo'
-          ? 'cpuTemperature.amdZenHint'
-          : value.value.kind === 'sensorAverage'
+        value.value.kind === 'sensorAverage'
             ? 'gpuTemperature.sensorAverageHint'
             : value.value.kind === 'device'
               ? 'gpuTemperature.deviceHint'
