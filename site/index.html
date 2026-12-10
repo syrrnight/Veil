@@ -42,7 +42,7 @@
             <h1 id="hero-title" data-reveal="paragraph" data-hero-copy>Clarity for<br /><em>your computer.</em></h1>
             <p class="hero-lead" data-reveal="paragraph" data-hero-copy>Understand your storage. Clean up with confidence. Keep your system and privacy in view.</p>
             <div class="hero-actions" data-hero-indicator>
-              <a class="button button-light" href="https://github.com/syrrnight/Veil/releases/latest">Get Veil <span aria-hidden="true">↗</span></a>
+              <a class="button button-light" href="#all-installers" data-download-primary>Choose installer <span aria-hidden="true">↓</span></a>
               <a class="text-link" href="#capabilities">Explore the details <span aria-hidden="true">↓</span></a>
             </div>
             <div class="hero-notes" data-hero-indicator><span>Windows · macOS · Linux</span><span class="note-divider" aria-hidden="true"></span><span>Runs on your device</span></div>
@@ -165,10 +165,38 @@
 
         <section id="download" class="download-section" aria-labelledby="download-title">
           <div class="download-orb" aria-hidden="true"><span>v</span></div>
-          <p class="eyebrow">A LITTLE MORE ROOM TO THINK</p>
-          <h2 id="download-title" data-reveal="title">Meet your computer<br /><em>all over again.</em></h2>
-          <p class="download-copy" data-reveal="paragraph">A thoughtful toolkit for storage, cleanup, privacy, and everyday system care.</p>
-          <div class="download-actions"><a class="button button-light" href="https://github.com/syrrnight/Veil/releases/latest">Explore downloads <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://github.com/syrrnight/Veil" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></div>
+          <p class="eyebrow">DOWNLOAD VEIL</p>
+          <h2 id="download-title" data-reveal="title">Veil for<br /><em>your desktop.</em></h2>
+          <p class="download-copy" data-reveal="paragraph">Choose the installer for your system. Veil runs on your device.</p>
+          <div class="download-actions"><a class="button button-light" href="#all-installers" data-download-primary>Choose installer <span aria-hidden="true">↓</span></a><a class="button button-outline" href="https://github.com/syrrnight/Veil" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></div>
+          <p id="download-status" class="download-status" role="status" aria-live="polite">Checking this device…</p>
+
+          <div id="all-installers" class="installer-catalog" aria-labelledby="installer-title">
+            <div class="installer-heading"><h3 id="installer-title">All installers</h3><p data-release-version>Veil v1.0.0</p></div>
+            <div class="installer-grid">
+              <a class="installer-option" data-installer="windows" href="https://github.com/syrrnight/Veil/releases/download/v1.0.0/Veil_1.0.0_x64-setup.exe">
+                <span class="installer-platform">Windows <span class="installer-arch">x64</span></span>
+                <span class="installer-file" data-asset-name>Veil_1.0.0_x64-setup.exe</span>
+                <span class="installer-detail"><span data-asset-size data-package="Setup · .exe">Setup · .exe</span><span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="installer-option" data-installer="macos" href="https://github.com/syrrnight/Veil/releases/download/v1.0.0/Veil_1.0.0_x64.dmg">
+                <span class="installer-platform">macOS <span class="installer-arch">x64</span></span>
+                <span class="installer-file" data-asset-name>Veil_1.0.0_x64.dmg</span>
+                <span class="installer-detail"><span data-asset-size data-package="Disk image · .dmg">Disk image · .dmg</span><span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="installer-option" data-installer="linux-appimage" href="https://github.com/syrrnight/Veil/releases/download/v1.0.0/Veil_1.0.0_amd64.AppImage">
+                <span class="installer-platform">Linux <span class="installer-arch">x64</span></span>
+                <span class="installer-file" data-asset-name>Veil_1.0.0_amd64.AppImage</span>
+                <span class="installer-detail"><span data-asset-size data-package="AppImage">AppImage · .AppImage</span><span aria-hidden="true">↗</span></span>
+              </a>
+              <a class="installer-option" data-installer="linux-deb" href="https://github.com/syrrnight/Veil/releases/download/v1.0.0/Veil_1.0.0_amd64.deb">
+                <span class="installer-platform">Debian / Ubuntu <span class="installer-arch">x64</span></span>
+                <span class="installer-file" data-asset-name>Veil_1.0.0_amd64.deb</span>
+                <span class="installer-detail"><span data-asset-size data-package="Debian package · .deb">Debian package · .deb</span><span aria-hidden="true">↗</span></span>
+              </a>
+            </div>
+            <p class="installer-note">Windows and Linux downloads are x64. The macOS download is x64 and may need Rosetta on Apple silicon.</p>
+          </div>
           <div class="download-meta"><span>WINDOWS · macOS · LINUX</span><span>GPL-3.0 OPEN SOURCE</span></div>
         </section>
 
