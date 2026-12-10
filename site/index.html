@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,8 @@
     <link rel="icon" type="image/svg+xml" href="./assets/veil.svg" />
     <link rel="stylesheet" href="./loader/loader.css" />
     <link rel="stylesheet" href="./transitions/transition.css" />
-    <link rel="stylesheet" href="./styles.css?v=2" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
+    <link rel="stylesheet" href="./navbar.css?v=1" />
     <script type="importmap">{ "imports": { "#entry": "./background/bridge.js" } }</script>
     <title>Veil — clarity for your computer</title>
   </head>
@@ -22,12 +23,13 @@
       <div class="loader-wrapper" role="status" aria-label="Preparing Veil">0</div>
       <div id="status" class="gpu-status" role="status" hidden></div>
 
-      <main class="page-container">
-        <header class="site-header">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+      <main id="main-content" class="page-container">
+        <header class="topbar">
           <a class="brand" href="#top" aria-label="Veil home">
             <img src="./assets/veil.svg" width="38" height="38" alt="" /><span>veil</span>
           </a>
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
             <span class="menu-toggle-label">Menu</span><span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
           </button>
           <nav id="site-nav" class="site-nav" aria-label="Main navigation">
@@ -215,6 +217,7 @@
     <script src="./motion/vendor/split-text.js"></script>
     <script src="./motion/animations.js"></script>
     <script src="./transitions/transition.js"></script>
+    <script src="./navbar.js?v=1"></script>
     <script type="module" src="./main.js?v=2"></script>
   </body>
 </html>
