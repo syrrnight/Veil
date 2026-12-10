@@ -1,0 +1,13 @@
+/* Captured loader styling; Vue scope attributes removed. */
+.page-wrapper[data-loader]:not([data-loader=done]){background-color:#000}.page-wrapper[data-loader]:not([data-loader=done]) .page-container{opacity:0}.loader-wrapper{z-index:2000;pointer-events:none;font-variant-numeric:tabular-nums;color:#fff;justify-content:center;align-items:center;block-size:100%;inline-size:100%;padding-block-end:2.3rem;font-family:Lay-Semibold,sans-serif;font-size:1.2rem;line-height:1.7rem;display:none;position:fixed;inset-block-start:0;inset-inline-start:0}
+.page-wrapper[data-loader]:not([data-loader=done]) .loader-wrapper{display:flex}
+
+/* The original responsive rem scale. */
+html{font-size:calc(min(15px,2.48756vw))}
+@media (width>=768px){html{font-size:1.42857vw}}
+@media (width>=1024px){html{font-size:.666667vw}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#000}
+.page-wrapper{min-height:100dvh}
+.page-wrapper[data-loader]:not([data-loader=done]){height:100dvh;overflow:hidden}
+html.loader-active,html.loader-active body{overflow:hidden;overscroll-behavior:none}

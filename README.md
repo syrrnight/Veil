@@ -45,6 +45,10 @@ The Tauri updater key is stored in the `TAURI_SIGNING_PRIVATE_KEY` GitHub Action
 
 Install the Node.js and Rust toolchains, then install the locked frontend dependencies with pnpm. Run pnpm tauri dev to start the desktop app. Packaging uses the platform-specific Tauri configuration.
 
+## Website
+
+The one-page landing site is published at <https://syrrnight.github.io/Veil/> and its source is in `site/`. GitHub Actions publishes updates when `site/` changes. Preview it locally from the repository root with `node site/server.mjs`, then open <http://127.0.0.1:4173>.
+
 ## License
 
 Veil is distributed under GPL-3.0-only. See LICENSE for the full license text.

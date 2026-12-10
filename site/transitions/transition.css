@@ -1,0 +1,4 @@
+/* Original captured shutter CSS, with Astro scope attributes removed. */
+#page-shutter{margin:0;padding:0;left:0;list-style:none}
+#page-shutter{z-index:16777270;pointer-events:none;contain:layout style paint;width:100vw;height:100dvh;display:flex;position:fixed;top:0;overflow:clip}#page-shutter li{flex:1;height:100%;position:relative;overflow:clip}#page-shutter li:after{content:"";backface-visibility:hidden;background:var(--shutter-color,#111426);transition:transform .72s cubic-bezier(.76,0,.24,1);position:absolute;inset:0}#page-shutter.shutter-closing li:after{transition-duration:.38s}#page-shutter.shutter-trig li:after{transform:translate(-101%)}@media screen and (width<=767px){#page-shutter li:nth-child(odd){display:none}}@media(prefers-reduced-motion:reduce){#page-shutter{display:none}}
+
