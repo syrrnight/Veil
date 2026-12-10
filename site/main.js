@@ -1,6 +1,7 @@
 import { mountLoader } from './loader/loader.js';
 
 const wrapper = document.querySelector('.page-wrapper');
+const page = wrapper?.querySelector('.page-container');
 const installerRows = [...document.querySelectorAll('[data-installer]')];
 const downloadButtons = [...document.querySelectorAll('[data-download-primary]')];
 const downloadStatus = document.querySelector('#download-status');
@@ -105,8 +106,44 @@ async function updateLatestInstallers() {
 detectInstaller().then(setPrimaryDownload).catch(() => setPrimaryDownload(null));
 updateLatestInstallers();
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fontReady = document.fonts?.ready ?? Promise.resolve();
+const backgroundReady = !reducedMotion && 'gpu' in navigator
+  ? import('./background/main.js')
+      .then(module => module.backgroundReady)
+      .catch(error => {
+        console.warn('Veil backdrop could not start; using the still background.', error);
+        const status = document.querySelector('#status');
+        if (status) {
+          status.hidden = false;
+          status.textContent = 'Animated backdrop unavailable. Veil is still ready.';
+        }
+        return false;
+      })
+  : Promise.resolve(false);
+
+let cleanupMotion = () => {};
+const motionReady = Promise.resolve(fontReady).then(() => {
+  try {
+    cleanupMotion = window.PropagandeMotion?.mount() ?? cleanupMotion;
+  } catch (error) {
+    console.warn('Veil motion could not start; content remains available.', error);
+  }
+});
+
 mountLoader({
   wrapper,
-  gpu: Promise.resolve(false),
-  font: document.fonts?.ready ?? Promise.resolve(),
+  gpu: backgroundReady,
+  font: fontReady,
+  revealBackground: async () => {
+    await motionReady;
+    await new Promise(resolve => {
+      requestAnimationFrame(() => {
+        page?.classList.add('is-revealed');
+        window.setTimeout(resolve, 450);
+      });
+    });
+  },
 });
+
+window.addEventListener('pagehide', () => cleanupMotion(), { once: true });

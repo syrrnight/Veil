@@ -1,27 +1,95 @@
 /* Adapted from the supplied nuvx.lol scroll-navbar extraction (GPL-3.0-only); see the root LICENSE. */
-html { scroll-padding-top: 84px; }
+html { scroll-padding-top: 96px; }
 
-.topbar { position: sticky; z-index: 40; top: 0; display: flex; height: 76px; margin: 0; padding: 0; align-items: center; gap: 28px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--text); transition: height .18s ease; }
-.topbar.is-forward { height: 66px; border-bottom-color: #51575a; }
+.topbar {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  height: 88px;
+  margin: 0;
+  padding-inline: 0;
+  align-items: center;
+  gap: 28px;
+  isolation: isolate;
+  color: var(--text);
+  transition: height .34s cubic-bezier(.23, 1, .32, 1), padding-inline .34s cubic-bezier(.23, 1, .32, 1);
+}
+.topbar::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  content: '';
+  pointer-events: none;
+  transition: inset .34s cubic-bezier(.23, 1, .32, 1), border-color .32s ease, border-radius .34s cubic-bezier(.23, 1, .32, 1), background-color .32s ease, box-shadow .32s ease, backdrop-filter .32s ease;
+}
+.topbar > * { position: relative; z-index: 1; }
 .topbar .brand { flex: 0 0 auto; color: var(--text); }
 .topbar .brand img { width: 30px; height: 30px; }
 .topbar .site-nav { display: flex; margin-left: auto; align-items: center; gap: clamp(16px, 2.7vw, 32px); }
 .topbar .site-nav a { color: var(--muted); font-size: 14px; }
 .topbar .site-nav a:hover, .topbar .site-nav a:focus-visible { color: var(--text); }
-.topbar .site-nav .nav-download { padding: 8px 12px; border: 1px solid var(--line); border-radius: 3px; color: var(--text); }
-.topbar .site-nav .nav-download:hover { border-color: var(--accent); color: var(--accent); }
+.topbar .site-nav .nav-download { padding: 8px 14px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: #111329; font-weight: 650; transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+.topbar .site-nav .nav-download:hover { border-color: #c0b7ff; background: #c0b7ff; color: #111329; }
 .topbar .menu-toggle { display: none; }
+
+.topbar.is-forward { height: 70px; padding-inline: clamp(20px, 4.5vw, 54px); }
+.topbar.is-forward::before {
+  inset: 7px clamp(10px, 3vw, 32px);
+  border-color: rgb(169 156 255 / 28%);
+  border-radius: 999px;
+  background: rgb(15 19 35 / 90%);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+
+@media (max-width: 900px) {
+  .topbar { height: 76px; gap: 18px; }
+  .topbar.is-forward { height: 66px; padding-inline: 28px; }
+}
 
 @media (max-width: 760px) {
   html { scroll-padding-top: 72px; }
-  .topbar, .topbar.is-forward { height: 66px; gap: 12px; transition: none; }
-  .topbar .site-nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; margin: 0; padding: 8px 12px 12px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--line); background: var(--bg); }
-  .topbar.is-menu-open .site-nav { display: flex; }
+  .topbar, .topbar.is-forward { height: 66px; padding-inline: 0; gap: 12px; }
+  .topbar.is-forward::before { inset: 4px 0; }
+  .topbar .site-nav {
+    position: absolute;
+    z-index: 2;
+    top: calc(100% + 5px);
+    right: 0;
+    left: 0;
+    display: flex;
+    margin: 0;
+    padding: 8px 12px 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgb(20 26 44 / 96%);
+    box-shadow: 0 16px 32px rgb(0 0 0 / 28%);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transform-origin: top;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+  }
+  .topbar.is-menu-open .site-nav { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
   .topbar .site-nav a { padding: 11px 4px; border-bottom: 1px solid var(--line); }
-  .topbar .site-nav .nav-download { margin-top: 10px; padding: 11px 12px; border: 1px solid var(--line); }
-  .topbar .menu-toggle { display: inline-flex; min-height: 38px; padding: 0 10px; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .topbar .site-nav .nav-download { margin-top: 10px; padding: 11px 12px; border: 1px solid var(--accent); }
+  .topbar .menu-toggle { display: inline-flex; min-height: 38px; padding: 0 10px; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 999px; background: rgb(20 26 44 / 48%); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
   .menu-toggle-icon { display: grid; gap: 4px; }
-  .menu-toggle-icon i { display: block; width: 13px; height: 1px; background: currentColor; }
+  .menu-toggle-icon i { display: block; width: 13px; height: 1px; background: currentColor; transition: transform .2s ease; }
+  .topbar.is-menu-open .menu-toggle-icon i:first-child { transform: translateY(2.5px) rotate(45deg); }
+  .topbar.is-menu-open .menu-toggle-icon i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
 }
 
 @media (max-width: 380px) {
@@ -30,5 +98,5 @@ html { scroll-padding-top: 84px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .topbar { transition: none; }
+  .topbar, .topbar::before, .menu-toggle-icon i, .topbar .site-nav { transition: none; }
 }

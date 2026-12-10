@@ -8,8 +8,8 @@ export const settings = {
     {value:'#303b7c',position:.7282608695652174},
     {value:'#111426',position:1},
   ],
-  grain: {intensity:1,minInkGrain:.8,maxInkGrain:1.8,ampNoise:.2,ampStroke:.32,strokeGrain:.5,strokeWidth:8,grainAmount:.32,minGrain:-.6,maxGrain:.4},
-  hero: {blur:8,inkLow:.19,inkHigh:.8},
+  grain: {intensity:.18,minInkGrain:.1,maxInkGrain:.38,ampNoise:.035,ampStroke:.07,strokeGrain:.1,strokeWidth:8,grainAmount:.08,minGrain:-.12,maxGrain:.12},
+  hero: {blur:14,inkLow:.13,inkHigh:.42},
   heroTrail: {stampSize:.035,bleedSpeed:4,spread:.6,dissolve:1},
   laterTrail: {stampSize:.11,bleedSpeed:4,spread:0,dissolve:0},
 };
