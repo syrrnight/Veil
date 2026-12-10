@@ -110,11 +110,14 @@ async function updateLatestInstallers() {
     // Keep the versioned release links embedded in the page as a fallback.
   }
 
-  const platform = await detectInstaller();
+  let platform = null;
+  try {
+    platform = await detectInstaller();
+  } catch {}
   setPrimaryDownload(platform);
 }
 
-detectInstaller().then(setPrimaryDownload);
+detectInstaller().then(setPrimaryDownload).catch(() => setPrimaryDownload(null));
 updateLatestInstallers();
 
 const backgroundReady = !reducedMotion && 'gpu' in navigator

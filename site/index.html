@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="./assets/veil.svg" />
     <link rel="stylesheet" href="./loader/loader.css" />
     <link rel="stylesheet" href="./transitions/transition.css" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
     <script type="importmap">{ "imports": { "#entry": "./background/bridge.js" } }</script>
     <title>Veil — clarity for your computer</title>
   </head>
@@ -169,7 +169,7 @@
           <h2 id="download-title" data-reveal="title">Veil for<br /><em>your desktop.</em></h2>
           <p class="download-copy" data-reveal="paragraph">Choose the installer for your system. Veil runs on your device.</p>
           <div class="download-actions"><a class="button button-light" href="#all-installers" data-download-primary>Choose installer <span aria-hidden="true">↓</span></a><a class="button button-outline" href="https://github.com/syrrnight/Veil" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></div>
-          <p id="download-status" class="download-status" role="status" aria-live="polite">Checking this device…</p>
+          <p id="download-status" class="download-status" role="status" aria-live="polite">If the suggested download doesn’t match, choose a package below.</p>
 
           <div id="all-installers" class="installer-catalog" aria-labelledby="installer-title">
             <div class="installer-heading"><h3 id="installer-title">All installers</h3><p data-release-version>Veil v1.0.0</p></div>
@@ -215,6 +215,6 @@
     <script src="./motion/vendor/split-text.js"></script>
     <script src="./motion/animations.js"></script>
     <script src="./transitions/transition.js"></script>
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./main.js?v=2"></script>
   </body>
 </html>
