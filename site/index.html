@@ -10,13 +10,16 @@
     <meta property="og:description" content="Find storage hogs, review cleanup plans, and check system activity." />
     <link rel="icon" type="image/svg+xml" href="./assets/veil.svg" />
     <link rel="stylesheet" href="./loader/loader.css" />
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
     <link rel="stylesheet" href="./navbar.css?v=4" />
+    <script type="importmap">{ "imports": { "#entry": "./background/bridge.js" } }</script>
     <title>Veil — desktop system tools</title>
   </head>
   <body>
     <div class="page-wrapper">
       <div class="loader-wrapper" role="status" aria-label="Loading Veil">0</div>
+      <canvas id="background" aria-hidden="true"></canvas>
+      <div class="background-shade" aria-hidden="true"></div>
       <a class="skip-link" href="#main-content">Skip to content</a>
       <main id="main-content" class="page-container">
         <header class="topbar">
@@ -139,6 +142,6 @@
     </div>
     <script src="./motion/animations.js?v=2"></script>
     <script src="./navbar.js?v=3"></script>
-    <script type="module" src="./main.js?v=5"></script>
+    <script type="module" src="./main.js?v=6"></script>
   </body>
 </html>

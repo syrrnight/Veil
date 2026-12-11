@@ -1,6 +1,7 @@
 import { mountLoader } from './loader/loader.js';
 
 const wrapper = document.querySelector('.page-wrapper');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const installerRows = [...document.querySelectorAll('[data-installer]')];
 const downloadButtons = [...document.querySelectorAll('[data-download-primary]')];
 const downloadStatus = document.querySelector('#download-status');
@@ -110,6 +111,12 @@ async function updateLatestInstallers() {
 
 detectInstaller().then(setPrimaryDownload).catch(() => setPrimaryDownload(null));
 updateLatestInstallers();
+
+if (!reducedMotion && 'gpu' in navigator) {
+  import('./background/main.js').catch(error => {
+    console.warn('Veil backdrop could not start; using the still background.', error);
+  });
+}
 
 mountLoader({
   wrapper,
