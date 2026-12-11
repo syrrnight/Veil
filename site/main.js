@@ -1,7 +1,6 @@
 import { mountLoader } from './loader/loader.js';
 
 const wrapper = document.querySelector('.page-wrapper');
-const page = wrapper?.querySelector('.page-container');
 const installerRows = [...document.querySelectorAll('[data-installer]')];
 const downloadButtons = [...document.querySelectorAll('[data-download-primary]')];
 const downloadStatus = document.querySelector('#download-status');
@@ -52,18 +51,24 @@ async function detectInstaller() {
 function setPrimaryDownload(platform) {
   const row = installerRows.find(item => item.dataset.installer === platform);
   const canDownload = Boolean(row?.href && row.href.startsWith('https://github.com/'));
-  const label = platform === 'windows' ? 'Windows' : platform === 'macos' ? 'macOS' : 'Linux';
+  const label = platform === 'windows'
+    ? 'Windows x64'
+    : platform === 'macos'
+      ? 'macOS x64'
+      : platform === 'linux-appimage'
+        ? 'Linux AppImage'
+        : '';
 
   for (const button of downloadButtons) {
     button.href = canDownload ? row.href : '#all-installers';
     button.innerHTML = canDownload
-      ? 'Download for ' + label + ' <span aria-hidden="true">↓</span>'
-      : 'Choose installer <span aria-hidden="true">↓</span>';
+      ? 'Download ' + label + ' <span aria-hidden="true">↓</span>'
+      : 'Browse installers <span aria-hidden="true">↓</span>';
   }
   if (downloadStatus) {
     downloadStatus.textContent = canDownload
-      ? label + ' x64 detected. The download starts when you click.'
-      : 'Choose the package for your system from the list below.';
+      ? label + ' detected. Click to download.'
+      : 'No compatible installer detected. Choose from the list below.';
   }
 }
 
@@ -106,44 +111,8 @@ async function updateLatestInstallers() {
 detectInstaller().then(setPrimaryDownload).catch(() => setPrimaryDownload(null));
 updateLatestInstallers();
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fontReady = document.fonts?.ready ?? Promise.resolve();
-const backgroundReady = !reducedMotion && 'gpu' in navigator
-  ? import('./background/main.js')
-      .then(module => module.backgroundReady)
-      .catch(error => {
-        console.warn('Veil backdrop could not start; using the still background.', error);
-        const status = document.querySelector('#status');
-        if (status) {
-          status.hidden = false;
-          status.textContent = 'Animated backdrop unavailable. Veil is still ready.';
-        }
-        return false;
-      })
-  : Promise.resolve(false);
-
-let cleanupMotion = () => {};
-const motionReady = Promise.resolve(fontReady).then(() => {
-  try {
-    cleanupMotion = window.PropagandeMotion?.mount() ?? cleanupMotion;
-  } catch (error) {
-    console.warn('Veil motion could not start; content remains available.', error);
-  }
-});
-
 mountLoader({
   wrapper,
-  gpu: backgroundReady,
-  font: fontReady,
-  revealBackground: async () => {
-    await motionReady;
-    await new Promise(resolve => {
-      requestAnimationFrame(() => {
-        page?.classList.add('is-revealed');
-        window.setTimeout(resolve, 450);
-      });
-    });
-  },
+  gpu: Promise.resolve(false),
+  font: document.fonts?.ready ?? Promise.resolve(),
 });
-
-window.addEventListener('pagehide', () => cleanupMotion(), { once: true });
